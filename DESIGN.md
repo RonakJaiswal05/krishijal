@@ -5,12 +5,15 @@ colors:
   signboard-green: "#0e4a2a"
   signboard-green-deep: "#0a3820"
   signboard-green-lit: "#1a6a3f"
+  shop-wall: "#11502f"
   sun-yellow: "#ffd84c"
   sun-yellow-deep: "#f2c230"
+  sun-yellow-hover: "#ffe175"
   price-tag-red: "#d7261e"
   stamp-red: "#b01c14"
   error-red: "#a0170f"
   carbon-blue: "#1f3a93"
+  carbon-copy: "#d9e2f5"
   bill-paper: "#fff1b8"
   bill-paper-lite: "#fff8d9"
   bill-rule: "#e6cf72"
@@ -18,8 +21,11 @@ colors:
   ink-soft: "#3a4a3e"
   on-green: "#f3f7ef"
   on-green-soft: "#cfe0cd"
-  counter-wood: "#8f5a31"
+  counter-top: "#b07a45"
+  counter-edge: "#c8925a"
+  counter-wood: "#7d4b25"
   counter-wood-deep: "#5b3418"
+  tag-string: "#5d4318"
 typography:
   display:
     fontFamily: "Khand, Mukta, system-ui, sans-serif"
@@ -63,7 +69,7 @@ typography:
 rounded:
   hairline: "4px"
   paper: "6px"
-  photo: "10px"
+  photo: "8px"
   control: "12px"
   card: "14px"
   pill: "999px"
@@ -94,6 +100,9 @@ components:
     rounded: "{rounded.control}"
     padding: "0 24px"
     height: "52px"
+  button-sun-hover:
+    backgroundColor: "{colors.sun-yellow-hover}"
+    textColor: "{colors.signboard-green-deep}"
   chip:
     backgroundColor: "transparent"
     textColor: "{colors.on-green}"
@@ -123,6 +132,13 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.paper}"
     padding: "26px 18px 22px"
+  step-line:
+    backgroundColor: "{colors.bill-paper}"
+    textColor: "{colors.ink}"
+    padding: "14px 0"
+  carbon-sheet:
+    backgroundColor: "{colors.carbon-copy}"
+    rounded: "{rounded.paper}"
   shelf-tag:
     backgroundColor: "{colors.sun-yellow}"
     textColor: "{colors.ink}"

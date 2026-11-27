@@ -91,7 +91,7 @@ input { caret-color: var(--blue); }
    the counter top the bottle stands on, the counter's front */
 .counter { position: relative; overflow: hidden; display: grid; background: var(--wall); color: var(--on-green); padding-bottom: 28px; }
 .counter > * { grid-area: 1 / 1; }
-.counter__grid { position: relative; z-index: 1; display: grid; }
+.counter__grid { position: relative; z-index: 2; display: grid; }
 .counter__stage { position: relative; height: 290px; display: grid; justify-items: center; align-items: end; touch-action: pan-y; }
 /* the stock shelf on the back wall */
 .counter__shelf { position: absolute; z-index: 0; left: calc(-1 * var(--gut)); right: calc(-1 * var(--gut)); top: 34px; height: 74px; display: flex; align-items: flex-end;
@@ -99,17 +99,17 @@ input { caret-color: var(--blue); }
 .counter__shelf img { height: 66px; width: auto; filter: brightness(.55) saturate(.8); }
 .counter__bottle { position: relative; z-index: 2; height: 254px; width: auto; max-width: none; translate: -16% 0; cursor: grab; user-select: none; -webkit-user-drag: none;
   filter: drop-shadow(0 16px 12px rgb(0 0 0 / .45)); }
-.counter__stage::after { content: ""; position: absolute; z-index: 1; bottom: -14px; left: 50%; width: 150px; height: 20px; translate: -66% 0; border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(0 0 0 / .5), rgb(0 0 0 / 0)); }
+.counter__stage::after { content: ""; position: absolute; z-index: 1; bottom: -9px; left: 50%; width: 168px; height: 22px; translate: -64% 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(40 20 6 / .62), rgb(40 20 6 / 0)); }
 .counter__drag { display: none; }
 /* the price tag, tied on with a string; it swings once on load */
-.pricetag { position: absolute; z-index: 3; right: 2%; top: 118px; display: grid; justify-items: start; gap: 2px; padding: 8px 12px 8px 26px;
+.pricetag { position: absolute; z-index: 3; right: 0; top: 58px; display: grid; justify-items: start; gap: 2px; padding: 8px 12px 8px 26px;
   background: var(--red); color: #fff; border-radius: 4px 10px 10px 4px; clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 50%);
   transform-origin: 6px 50%; rotate: 8deg; animation: kj-swing 1.8s var(--ease) .3s both; }
 .pricetag__hole { position: absolute; left: 10px; top: 50%; width: 9px; height: 9px; translate: 0 -50%; border-radius: 50%; background: var(--green-deep); }
 .pricetag small { font: 600 12px/1.2 var(--text); letter-spacing: .02em; }
 .pricetag strong { font: 700 30px/1 var(--display); }
-.counter__stage::before { content: ""; position: absolute; z-index: 3; right: calc(2% + 104px); top: 140px; width: 46px; height: 2px; background: rgb(255 255 255 / .7); rotate: -18deg; transform-origin: 100% 50%; }
+.counter__stage::before { content: ""; position: absolute; z-index: 3; right: 132px; top: 80px; width: 34px; height: 2px; background: rgb(255 255 255 / .7); rotate: -18deg; transform-origin: 100% 50%; }
 @keyframes kj-swing { 0% { rotate: -18deg; } 35% { rotate: 14deg; } 60% { rotate: 3deg; } 80% { rotate: 9deg; } 100% { rotate: 8deg; } }
 /* the counter: a top surface seen in perspective, then its front */
 .counter__wood { position: relative; z-index: 1; align-self: start; margin-top: 270px; height: 64px; background: var(--wood);
@@ -129,7 +129,7 @@ input { caret-color: var(--blue); }
   .counter__shelf img { height: 108px; }
   .counter h1 { font-size: clamp(64px, 7.4vw, 108px); white-space: nowrap; }
   .counter__bottle { height: min(62svh, 580px); translate: 0 0; }
-  .counter__stage::after { width: 280px; height: 30px; bottom: -22px; translate: -50% 0; }
+  .counter__stage::after { width: 300px; height: 34px; bottom: -16px; translate: -50% 0; }
   .counter__wood { align-self: end; margin-top: 0; height: 104px; border-top-width: 40px; }
   .counter__top { top: -40px; height: 40px; clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%); }
   .counter__sub { font-size: 21px; max-width: 30ch; margin-top: 18px; }
