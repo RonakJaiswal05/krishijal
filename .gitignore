@@ -1,0 +1,7 @@
+# build checks and screenshots
+.taste-skill/
+shots/
+tiles/
+node_modules/
+.DS_Store
+Thumbs.db
