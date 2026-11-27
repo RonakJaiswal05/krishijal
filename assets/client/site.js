@@ -229,9 +229,9 @@ if (form) {
       bad[0].focus();
       return;
     }
-    const endpoint = form.dataset.endpoint;
-    if (!endpoint) { status.textContent = ''; return; } // no order service yet: the mailto stand-in takes the form
     e.preventDefault();
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) { status.textContent = form.dataset.msgPreview; return; } // no order service yet: the slip says so and sends nothing
     status.textContent = form.dataset.msgSending;
     try {
       const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });

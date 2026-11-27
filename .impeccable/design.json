@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T00:00:00Z",
+  "title": "Design System: KrishiJal",
+  "extensions": {
+    "colorMeta": {
+      "signboard-green":      { "role": "primary",   "displayName": "Signboard Green",      "canonical": "#0e4a2a", "tonalRamp": ["#04170c", "#082a17", "#0e4a2a", "#1a6a3f", "#3d8a5e", "#71ad89", "#a9d0b6", "#dcefe2"] },
+      "signboard-green-deep": { "role": "primary",   "displayName": "Signboard Green Deep", "canonical": "#0a3820", "tonalRamp": ["#03120a", "#062414", "#0a3820", "#16573a", "#357a55", "#699f80", "#a3c7b0", "#d9ece0"] },
+      "signboard-green-lit":  { "role": "primary",   "displayName": "Signboard Green Lit",  "canonical": "#1a6a3f", "tonalRamp": ["#05190d", "#0c311c", "#134f2e", "#1a6a3f", "#3f8b5f", "#72ae8a", "#aad1b7", "#ddf0e3"] },
+      "sun-yellow":           { "role": "secondary", "displayName": "Sun Yellow",           "canonical": "#ffd84c", "tonalRamp": ["#2e2400", "#584500", "#8a6d00", "#c29c0d", "#f2c230", "#ffd84c", "#ffe68f", "#fff6d4"] },
+      "sun-yellow-deep":      { "role": "secondary", "displayName": "Sun Yellow Deep",      "canonical": "#f2c230", "tonalRamp": ["#2b2000", "#533e00", "#836300", "#b98f0a", "#f2c230", "#fbd35e", "#ffe399", "#fff4d6"] },
+      "price-tag-red":        { "role": "tertiary",  "displayName": "Price-Tag Red",        "canonical": "#d7261e", "tonalRamp": ["#2e0503", "#560c08", "#8a1610", "#b01c14", "#d7261e", "#ef5e52", "#f8a49b", "#fde0dc"] },
+      "stamp-red":            { "role": "tertiary",  "displayName": "Stamp Red",            "canonical": "#b01c14", "tonalRamp": ["#2a0402", "#510a06", "#7f130d", "#b01c14", "#d23a2f", "#ea6f63", "#f6aaa1", "#fde1dd"] },
+      "error-red":            { "role": "tertiary",  "displayName": "Error Red",            "canonical": "#a0170f", "tonalRamp": ["#270302", "#4c0805", "#7a110b", "#a0170f", "#c9352a", "#e66d61", "#f4a9a0", "#fce0dc"] },
+      "carbon-blue":          { "role": "tertiary",  "displayName": "Carbon Blue",          "canonical": "#1f3a93", "tonalRamp": ["#070f2a", "#0f1d4f", "#1f3a93", "#3653b0", "#5f78c8", "#8fa1dc", "#c0cbee", "#e7ecfa"] },
+      "bill-paper":           { "role": "neutral",   "displayName": "Bill Paper",           "canonical": "#fff1b8", "tonalRamp": ["#2f2708", "#5a4b14", "#8a7524", "#b89f3f", "#e6cf72", "#fae39a", "#fff1b8", "#fffaea"] },
+      "bill-paper-lite":      { "role": "neutral",   "displayName": "Bill Paper Lite",      "canonical": "#fff8d9", "tonalRamp": ["#2f2a14", "#5a5126", "#8a7d42", "#b8a865", "#e3d395", "#f6e9bd", "#fff8d9", "#fffdf3"] },
+      "bill-rule":            { "role": "neutral",   "displayName": "Bill Rule",            "canonical": "#e6cf72", "tonalRamp": ["#2c2407", "#554613", "#836c22", "#b39a3d", "#e6cf72", "#f2df99", "#f9edc4", "#fdf8e8"] },
+      "ink":                  { "role": "neutral",   "displayName": "Ink",                  "canonical": "#13261a", "tonalRamp": ["#081109", "#13261a", "#253b2c", "#3a4a3e", "#5c6b60", "#8a968d", "#bcc4be", "#e6ebe7"] },
+      "ink-soft":             { "role": "neutral",   "displayName": "Ink Soft",             "canonical": "#3a4a3e", "tonalRamp": ["#0f1611", "#1f2b22", "#2c3a2f", "#3a4a3e", "#5c6b60", "#8a968d", "#bcc4be", "#e6ebe7"] },
+      "on-green":             { "role": "neutral",   "displayName": "On Green",             "canonical": "#f3f7ef", "tonalRamp": ["#1d2219", "#383f33", "#5d6657", "#8a9483", "#b7c0b0", "#dbe2d4", "#f3f7ef", "#fbfdf9"] },
+      "on-green-soft":        { "role": "neutral",   "displayName": "On Green Soft",        "canonical": "#cfe0cd", "tonalRamp": ["#151d14", "#2b3829", "#4a5c47", "#6f846c", "#9cb099", "#cfe0cd", "#e3eee2", "#f5faf4"] },
+      "counter-wood":         { "role": "neutral",   "displayName": "Counter Wood",         "canonical": "#8f5a31", "tonalRamp": ["#22130a", "#3f2413", "#5b3418", "#8f5a31", "#b47a46", "#d0a175", "#e8cbad", "#f8ece0"] },
+      "counter-wood-deep":    { "role": "neutral",   "displayName": "Counter Wood Deep",    "canonical": "#5b3418", "tonalRamp": ["#1c0f06", "#36200e", "#5b3418", "#7a4a26", "#a46b3e", "#c99a6f", "#e4c7aa", "#f7ebdf"] }
+    },
+    "typographyMeta": {
+      "display":  { "displayName": "Display",  "purpose": "The hero line at signboard scale and the promise band line; one per screen." },
+      "headline": { "displayName": "Headline", "purpose": "Section heads: green on paper, sun yellow on green." },
+      "title":    { "displayName": "Title",    "purpose": "Step, tag, pad and bill titles; big flow numbers and price figures." },
+      "body":     { "displayName": "Body",     "purpose": "Running Hindi and English text; section intros at 18–20px." },
+      "label":    { "displayName": "Label",    "purpose": "Field labels, sum labels, sublabels, legal lines." },
+      "button":   { "displayName": "Button",   "purpose": "Every call to action, at signboard weight." },
+      "hand":     { "displayName": "Hand",     "purpose": "Quantities, totals and typed order values in carbon-blue ballpoint, tabular figures." }
+    },
+    "shadows": [
+      { "name": "paper-lift",     "value": "0 1px 0 rgb(0 0 0 / .05), 0 18px 34px -20px rgb(0 0 0 / .55)", "purpose": "Bill strip, calculator pad and order bill lifting off the ground at the bottom edge." },
+      { "name": "hanging-tag",    "value": "0 16px 24px -18px rgb(0 0 0 / .8)", "purpose": "Shelf-talker tags hanging from the rail." },
+      { "name": "card-rest",      "value": "0 10px 22px -18px rgb(0 0 0 / .5)", "purpose": "White step cards on paper-lite." },
+      { "name": "button-green",   "value": "0 3px 6px -1px rgb(0 0 0 / .35), 0 14px 22px -12px rgb(10 56 32 / .8)", "purpose": "Green button at rest; collapses to 0 1px 3px rgb(0 0 0 / .35) when pressed." },
+      { "name": "button-sun",     "value": "0 3px 6px -1px rgb(0 0 0 / .4), 0 14px 22px -12px rgb(0 0 0 / .7)", "purpose": "Sun button at rest; collapses to 0 1px 3px rgb(0 0 0 / .4) when pressed." },
+      { "name": "bottle-drop",    "value": "drop-shadow(0 18px 16px rgb(0 0 0 / .45))", "purpose": "Filter on the cut-out bottle standing on the counter." },
+      { "name": "wood-inset",     "value": "inset 0 -6px 10px rgb(0 0 0 / .25)", "purpose": "Shading on the counter edge and turntable disc." }
+    ],
+    "motion": [
+      { "name": "ease",           "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "The one easing for state changes and demonstrations." },
+      { "name": "state-fast",     "value": "140–160ms", "purpose": "Button, chip, quantity-button and field state changes." },
+      { "name": "state-medium",   "value": "220–280ms", "purpose": "Nav underline wipe, capsule slot lighting, FAQ icon turn, order bar slide." },
+      { "name": "write",          "value": "420ms clip-path reveal left to right", "purpose": "A handwritten total re-written when it changes." },
+      { "name": "tag-swing",      "value": "1.8s, once, .3s delay", "purpose": "The price tag swings on its string on load." },
+      { "name": "dose-flow",      "value": "2.4s, once, when in view", "purpose": "The dose dot runs capsule to glass to tank; the glass fills and swirls, the tank fills." },
+      { "name": "tag-settle",     "value": "700ms rotate", "purpose": "A shelf tag straightens to 0° on hover or focus." },
+      { "name": "reduced-motion", "value": "all animation and transitions off; smooth scroll off", "purpose": "prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "desktop", "value": "900px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Green Button",
+      "kind": "button",
+      "refersTo": "button-green",
+      "description": "Primary call to action on paper and white grounds.",
+      "html": "<button class=\"ds-btn ds-btn-green\">ऑर्डर करें<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 12px; font: 700 22px/1 Khand, Mukta, system-ui, sans-serif; letter-spacing: .01em; cursor: pointer; white-space: nowrap; transition: transform 160ms cubic-bezier(.16,1,.3,1), box-shadow 160ms cubic-bezier(.16,1,.3,1), background-color 160ms; } .ds-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms cubic-bezier(.16,1,.3,1); } .ds-btn:hover svg { transform: translateX(3px); } .ds-btn:active { transform: translateY(2px); } .ds-btn:focus-visible { outline: 3px solid var(--blue, #1f3a93); outline-offset: 3px; } .ds-btn-green { background: var(--green, #0e4a2a); color: var(--sun, #ffd84c); box-shadow: 0 3px 6px -1px rgb(0 0 0 / .35), 0 14px 22px -12px rgb(10 56 32 / .8); } .ds-btn-green:hover { background: var(--green-lit, #1a6a3f); } .ds-btn-green:active { box-shadow: 0 1px 3px rgb(0 0 0 / .35); }"
+    },
+    {
+      "name": "Sun Button",
+      "kind": "button",
+      "refersTo": "button-sun",
+      "description": "Primary call to action on green grounds: header, hero, order bar.",
+      "html": "<div style=\"background:#0e4a2a;padding:20px\"><button class=\"ds-btn-sun\">ऑर्डर करें</button></div>",
+      "css": ".ds-btn-sun { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 0; border-radius: 12px; font: 700 22px/1 Khand, Mukta, system-ui, sans-serif; letter-spacing: .01em; cursor: pointer; background: var(--sun, #ffd84c); color: var(--green-deep, #0a3820); box-shadow: 0 3px 6px -1px rgb(0 0 0 / .4), 0 14px 22px -12px rgb(0 0 0 / .7); transition: transform 160ms cubic-bezier(.16,1,.3,1), box-shadow 160ms cubic-bezier(.16,1,.3,1), background-color 160ms; } .ds-btn-sun:hover { background: #ffe175; } .ds-btn-sun:active { transform: translateY(2px); box-shadow: 0 1px 3px rgb(0 0 0 / .4); } .ds-btn-sun:focus-visible { outline: 3px solid var(--sun, #ffd84c); outline-offset: 3px; }"
+    },
+    {
+      "name": "View Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Turntable view switches on green; selected fills sun yellow.",
+      "html": "<div style=\"background:#0a3820;padding:16px;display:flex;gap:8px\"><button class=\"ds-chip\" aria-pressed=\"true\">सामने</button><button class=\"ds-chip\" aria-pressed=\"false\">पीछे</button></div>",
+      "css": ".ds-chip { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid rgb(255 216 76 / .55); background: transparent; color: var(--on-green, #f3f7ef); font: 600 16px/1 Mukta, system-ui, sans-serif; cursor: pointer; transition: background-color 160ms, color 160ms, border-color 160ms; } .ds-chip:hover { border-color: var(--sun, #ffd84c); } .ds-chip:focus-visible { outline: 3px solid var(--sun, #ffd84c); outline-offset: 3px; } .ds-chip[aria-pressed=\"true\"] { background: var(--sun, #ffd84c); color: var(--green-deep, #0a3820); border-color: var(--sun, #ffd84c); }"
+    },
+    {
+      "name": "Bill Field",
+      "kind": "input",
+      "refersTo": "field-input",
+      "description": "An order field written on the bill: underline only, carbon-blue handwriting.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-name\">आपका नाम</label><input id=\"ds-name\" value=\"रामेश्वर\"></div>",
+      "css": ".ds-field { display: grid; padding: 12px 16px; background: var(--paper, #fff1b8); } .ds-field label { font: 600 15px/1.3 Mukta, system-ui, sans-serif; color: var(--ink-soft, #3a4a3e); } .ds-field input { height: 46px; padding: 0 2px; border: 0; border-bottom: 2px solid var(--ink-soft, #3a4a3e); border-radius: 0; background: transparent; font: 700 24px/1 Kalam, Mukta, cursive; color: var(--blue, #1f3a93); caret-color: var(--blue, #1f3a93); outline: none; transition: border-color 160ms, box-shadow 160ms; } .ds-field input:focus { border-bottom-color: var(--blue, #1f3a93); box-shadow: 0 2px 0 var(--blue, #1f3a93); } .ds-field input[aria-invalid=\"true\"] { border-bottom-color: var(--red, #d7261e); }"
+    },
+    {
+      "name": "Quantity Stepper",
+      "kind": "input",
+      "refersTo": "qty-button",
+      "description": "Round − and + around a handwritten count.",
+      "html": "<div class=\"ds-qty\"><button class=\"ds-qty-btn\" aria-label=\"कम\"><svg viewBox=\"0 0 24 24\"><path d=\"M6 12h12\"/></svg></button><span class=\"ds-qty-n\">2</span><button class=\"ds-qty-btn\" aria-label=\"ज़्यादा\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 6v12M6 12h12\"/></svg></button></div>",
+      "css": ".ds-qty { display: inline-flex; align-items: center; gap: 8px; padding: 12px; background: var(--paper, #fff1b8); } .ds-qty-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--green, #0e4a2a); background: var(--paper-lite, #fff8d9); color: var(--green, #0e4a2a); cursor: pointer; transition: background-color 140ms, color 140ms, transform 120ms cubic-bezier(.16,1,.3,1); } .ds-qty-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; } .ds-qty-btn:hover { background: var(--green, #0e4a2a); color: var(--sun, #ffd84c); } .ds-qty-btn:active { transform: scale(.92); } .ds-qty-btn:focus-visible { outline: 3px solid var(--blue, #1f3a93); outline-offset: 3px; } .ds-qty-n { min-width: 44px; text-align: center; font: 700 30px/1 Kalam, Mukta, cursive; color: var(--blue, #1f3a93); font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Bill Sheet",
+      "kind": "card",
+      "refersTo": "bill-slip",
+      "description": "Ruled carbon-bill paper with a perforated top edge; holds every form and calculation.",
+      "html": "<div style=\"background:#0e4a2a;padding:28px 16px\"><div class=\"ds-slip\"><div class=\"ds-slip-head\"><span>ऑर्डर की पर्ची</span><span>नकद भुगतान</span></div><div class=\"ds-slip-row\"><span>कुल</span><span class=\"ds-hand\">₹2,400</span></div><div class=\"ds-stamp\">COD</div></div></div>",
+      "css": ".ds-slip { position: relative; padding: 26px 18px 22px; border-radius: 6px; background-color: var(--paper, #fff1b8); color: var(--ink, #13261a); background-image: repeating-linear-gradient(180deg, transparent 0 55px, var(--rule, #e6cf72) 55px 56px); box-shadow: 0 1px 0 rgb(0 0 0 / .05), 0 18px 34px -20px rgb(0 0 0 / .55); } .ds-slip::before { content: \"\"; position: absolute; left: 0; right: 0; top: -6px; height: 12px; background: radial-gradient(circle at 7px 6px, #0e4a2a 4px, transparent 4.5px) 0 0 / 14px 12px repeat-x; } .ds-slip-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 2px solid var(--green, #0e4a2a); font: 700 28px/1 Khand, Mukta, sans-serif; color: var(--green, #0e4a2a); } .ds-slip-head span:last-child { font: 600 15px/1 Mukta, sans-serif; color: var(--ink-soft, #3a4a3e); } .ds-slip-row { display: flex; justify-content: space-between; align-items: center; min-height: 56px; font: 600 17px/1 Mukta, sans-serif; } .ds-hand { font: 700 38px/1 Kalam, Mukta, cursive; color: var(--blue, #1f3a93); font-variant-numeric: tabular-nums; } .ds-stamp { position: absolute; right: 24px; top: 70px; width: 84px; height: 84px; display: grid; place-content: center; border-radius: 50%; border: 3px double #b01c14; color: #b01c14; font: 700 13px/1.05 Mukta, sans-serif; rotate: -14deg; mix-blend-mode: multiply; pointer-events: none; }"
+    },
+    {
+      "name": "Shelf Tag",
+      "kind": "card",
+      "refersTo": "shelf-tag",
+      "description": "A benefit as a yellow shelf-talker hanging on a string; straightens on hover.",
+      "html": "<div style=\"background:#0e4a2a;padding:56px 24px 24px\"><div class=\"ds-tag\"><span class=\"ds-tag-hole\"></span><div class=\"ds-tag-photo\"></div><h3>मजबूत जड़ें</h3><p>बोतल पर छपा फायदा।</p></div></div>",
+      "css": ".ds-tag { position: relative; max-width: 220px; padding: 8px 8px 16px; border-radius: 14px; background: var(--sun, #ffd84c); color: var(--ink, #13261a); rotate: -2deg; transform-origin: 50% -34px; box-shadow: 0 16px 24px -18px rgb(0 0 0 / .8); transition: rotate 700ms cubic-bezier(.16,1,.3,1); } .ds-tag::before { content: \"\"; position: absolute; left: 50%; top: -34px; width: 2px; height: 38px; background: #5d4318; translate: -50% 0; } .ds-tag:hover { rotate: 0deg; } .ds-tag-hole { position: absolute; z-index: 1; left: 50%; top: 9px; width: 12px; height: 12px; translate: -50% 0; border-radius: 50%; background: var(--green, #0e4a2a); box-shadow: inset 0 1px 2px rgb(0 0 0 / .5); } .ds-tag-photo { aspect-ratio: 4 / 3; border-radius: 8px; background: linear-gradient(160deg, #6f8a3a, #2f4a1c); } .ds-tag h3 { margin: 12px 4px 0; font: 700 23px/1.02 Khand, Mukta, sans-serif; color: var(--green-deep, #0a3820); } .ds-tag p { margin: 4px 4px 0; font: 400 15.5px/1.45 Mukta, sans-serif; color: #2c3a2f; }"
+    },
+    {
+      "name": "Signboard Header",
+      "kind": "nav",
+      "refersTo": "button-sun",
+      "description": "Deep green signboard with a 5px sun-yellow edge, language switch and order button.",
+      "html": "<header class=\"ds-sign\"><strong class=\"ds-sign-logo\">कृषिजल</strong><nav class=\"ds-sign-nav\"><a href=\"#\">तरीका</a><a href=\"#\">फायदे</a><a href=\"#\">हिसाब</a></nav><a class=\"ds-sign-lang\" href=\"#\">English</a><a class=\"ds-sign-order\" href=\"#\">ऑर्डर</a></header>",
+      "css": ".ds-sign { display: flex; align-items: center; gap: 24px; min-height: 64px; padding: 0 20px; background: var(--green-deep, #0a3820); border-bottom: 5px solid var(--sun, #ffd84c); } .ds-sign-logo { font: 700 28px/1 Khand, Mukta, sans-serif; color: var(--sun, #ffd84c); } .ds-sign-nav { display: flex; gap: 26px; } .ds-sign-nav a { color: var(--on-green, #f3f7ef); font: 600 17px/1 Mukta, sans-serif; text-decoration: none; padding: 10px 0; background: linear-gradient(#ffd84c, #ffd84c) 0 100% / 0 2px no-repeat; transition: background-size 220ms cubic-bezier(.16,1,.3,1), color 160ms; } .ds-sign-nav a:hover { color: var(--sun, #ffd84c); background-size: 100% 2px; } .ds-sign-lang { margin-left: auto; color: var(--on-green, #f3f7ef); font: 600 16px/1 Mukta, sans-serif; text-decoration: none; padding: 14px 6px; } .ds-sign-lang:hover { color: var(--sun, #ffd84c); } .ds-sign-order { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--sun, #ffd84c); color: var(--green-deep, #0a3820); font: 700 20px/1 Khand, Mukta, sans-serif; text-decoration: none; } .ds-sign a:focus-visible { outline: 3px solid var(--sun, #ffd84c); outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Question",
+      "kind": "custom",
+      "refersTo": "faq-item",
+      "description": "A farmer's question on paper-lite; the round plus turns to a cross when open.",
+      "html": "<details class=\"ds-faq\" open><summary>पैसे कब देने हैं?<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6v12M6 12h12\"/></svg></summary><p>बोतल आपके हाथ में आने पर।</p></details>",
+      "css": ".ds-faq { background: var(--paper-lite, #fff8d9); border: 1px solid var(--rule, #e6cf72); border-radius: 12px; } .ds-faq summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 12px 18px; cursor: pointer; font: 700 19px/1.3 Mukta, sans-serif; color: var(--green-deep, #0a3820); } .ds-faq summary::-webkit-details-marker { display: none; } .ds-faq summary:focus-visible { outline: 3px solid var(--blue, #1f3a93); outline-offset: 3px; border-radius: 4px; } .ds-faq svg { width: 28px; height: 28px; padding: 3px; border-radius: 50%; background: var(--green, #0e4a2a); color: var(--sun, #ffd84c); fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; transition: rotate 240ms cubic-bezier(.16,1,.3,1); } .ds-faq[open] svg { rotate: 45deg; } .ds-faq p { margin: 0; padding: 0 18px 18px; font: 400 17px/1.6 Mukta, sans-serif; color: var(--ink-soft, #3a4a3e); max-width: 62ch; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Krishi Kendra Counter",
+    "overview": "The site is the village agri-input shop seen from the customer's side of the counter. A painted signboard in deep green with a sun-yellow edge frames the top and bottom of every page; the bottle stands on a wooden counter edge under a tube light with a red price tag tied on by a string; benefits hang from a shelf rail as yellow shelf-talker tags; and every number the farmer touches is written on yellow carbon-bill paper in blue ballpoint handwriting, with a red COD rubber stamp on the bill. The world is built from things a farmer has already handled at a real counter, so nothing needs explaining.\n\nDensity is low and loud: signboard-scale Devanagari headlines, one idea per screen, large tap targets, and the numbers (₹1,200, 30 capsules, ₹40 a tank, 15 litres) set bigger than the words around them. Colour lives in the signboard, the tags and the stamps; the paper surfaces stay quiet so the handwritten totals read first. The page is premium by being confident and physical, not by being dark and glossy: it refuses the category default of a dark premium hero with a product standing in a field.",
+    "keyCharacteristics": [
+      "Signboard green and sun yellow carry the page; red is rare and means price or cash on delivery.",
+      "Forms are bill paper: ruled lines, a perforated torn top edge, soft long shadow.",
+      "Quantities and totals are handwriting (Kalam, carbon blue, tabular figures) and are re-\"written\" when they change.",
+      "Physical props (counter wood, shelf rail, string, tube light, turntable disc) give depth instead of abstract decoration.",
+      "Every face covers Devanagari; Hindi is the primary page and English the second.",
+      "Motion plays once to show how the product works, then responds only to touch."
+    ],
+    "rules": [
+      { "name": "The Price-and-Cash Red Rule", "body": "Red appears on the price tag, the COD stamp and error states, nowhere else. If a red element is neither a price, a payment promise nor an error, it is wrong.", "section": "colors" },
+      { "name": "The Ballpoint Rule", "body": "Carbon blue is ink, not a UI colour: it marks only what the farmer writes or what the bill calculates (quantities, totals, typed fields) and focus on paper.", "section": "colors" },
+      { "name": "The Numbers Are Bigger Rule", "body": "A price, a count or a total is always set larger than the words describing it: the total in hand at 30–68px beside a 15–17px label.", "section": "typography" },
+      { "name": "The No Kicker Rule", "body": "A section head is a headline and at most one plain sentence. No small labels or eyebrows above it.", "section": "typography" },
+      { "name": "The Lit Counter Rule", "body": "Shadows always fall down from an overhead light and are soft. A shadow that falls sideways or has a hard edge breaks the room.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep red to the price tag, the COD stamp (#b01c14) and error states.",
+      "Do write every quantity, total and typed order value in Kalam 700, carbon blue, tabular figures, and re-write it with the 420ms reveal when it changes.",
+      "Do put every form and calculation on a bill sheet: bill paper, ruled lines, perforated top edge, paper-lift shadow, and set the perforation colour to the ground behind it.",
+      "Do frame the page with the signboard: deep green with a 5px sun-yellow edge at header and footer.",
+      "Do keep tap targets at 44px or more and primary buttons at 52px, and keep price, COD and the order button within a thumb's reach on phone (the fixed order bar).",
+      "Do use the one easing, cubic-bezier(.16, 1, .3, 1), with 140–280ms for state changes; let demonstrative motion (tag swing, dose flow, tank fill) play once and stop, and switch it all off under reduced motion.",
+      "Do draw icons as 24px line SVGs (1.9 stroke, round caps and joins; 2.4–2.6 inside buttons)."
+    ],
+    "donts": [
+      "Don't build a dark premium hero with the product standing in a field.",
+      "Don't use hard offset shadows or sideways light; shadows fall softly downward.",
+      "Don't put small labels or eyebrows above section headlines.",
+      "Don't use a face without Devanagari coverage, or set Hindi in a Latin fallback.",
+      "Don't loop ambient animation; after the first play, motion answers only to touch and drag.",
+      "Don't use carbon blue for decoration, links or buttons."
+    ]
+  }
+}

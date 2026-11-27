@@ -10,6 +10,8 @@ import { writePages } from './pages.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const V = Date.now().toString(36); // a new version tag on every build, so browsers never keep an old copy
+// the client's order form service (Formspree, Google Apps Script...): empty = preview, the slip sends nothing
+const ORDER_ENDPOINT = '';
 
 /* ------------------------------------------------------------------ line icons, one stroke family */
 const I = {
@@ -110,7 +112,8 @@ const T = {
       less: 'कम करें', more: 'बढ़ाएं',
       rTanks: 'कुल टंकी', rBottles: 'बोतलें', rCost: 'कुल खर्च',
       spare: ['एक भी कैप्सूल नहीं बचेगा', '{n} कैप्सूल बचेंगे'],
-      row: '1 बोतल = 30 कैप्सूल = 30 टंकी',
+      row: '1 बोतल = 30 कैप्सूल = 30 टंकी = ₹1,200',
+      eq: ['1 बोतल', '= 30 कैप्सूल', '= 30 टंकी', '= ₹1,200'],
       buy: ['{n} बोतल ऑर्डर करें', '{n} बोतल ऑर्डर करें'],
       more_bottles: '+{n} बोतल और',
     },
@@ -138,6 +141,8 @@ const T = {
       sending: 'भेजा जा रहा है…', sent: 'आपका ऑर्डर मिल गया। हम जल्द फ़ोन करके ऑर्डर पक्का करेंगे।', failed: 'ऑर्डर नहीं जा सका। फिर से कोशिश करें।',
       errors: (n) => `${n} जगह ठीक करनी है।`,
       note: 'ऑर्डर पक्का होने से पहले कोई पैसा नहीं लिया जाता।',
+      preview: 'यह पेज अभी प्रीव्यू है: इस पर्ची से ऑर्डर अभी नहीं जाता।',
+      previewNote: 'प्रीव्यू: ऑर्डर लेना जल्द शुरू होगा।',
     },
     bar: ['₹1,200', 'डिलीवरी पर भुगतान'],
     footer: {
@@ -206,7 +211,8 @@ const T = {
       less: 'Fewer', more: 'More',
       rTanks: 'Tanks in all', rBottles: 'Bottles', rCost: 'Total cost',
       spare: ['No capsules left over', '{n} capsules left over'],
-      row: '1 bottle = 30 capsules = 30 tanks',
+      row: '1 bottle = 30 capsules = 30 tanks = ₹1,200',
+      eq: ['1 bottle', '= 30 capsules', '= 30 tanks', '= ₹1,200'],
       buy: ['Order {n} bottle', 'Order {n} bottles'],
       more_bottles: '+{n} more bottles',
     },
@@ -234,6 +240,8 @@ const T = {
       sending: 'Sending…', sent: 'Your order is in. We will call you soon to confirm it.', failed: 'The order could not be sent. Please try again.',
       errors: (n) => `${n} ${n === 1 ? 'field needs' : 'fields need'} fixing.`,
       note: 'No money is taken before your order is confirmed.',
+      preview: 'This page is a preview: the slip does not send orders yet.',
+      previewNote: 'Preview: ordering opens soon.',
     },
     bar: ['₹1,200', 'Cash on delivery'],
     footer: {
@@ -303,10 +311,10 @@ ${t.nav.map(([href, label]) => `      <a href="${href}">${label}</a>`).join('\n'
 <main id="main">
   <!-- the counter: the bottle (cut out of the client's 360° film, assets/client/cut/c00-c79.webp) on the shop counter -->
   <section class="counter" aria-labelledby="hero-h">
-    <div class="counter__light" aria-hidden="true"></div>
     <div class="wrap counter__grid">
       <div class="counter__stage" data-hero-bottle>
-        <img class="counter__bottle" src="assets/client/bottle-front.webp" width="560" height="1035" alt="${t.hero.alt}" draggable="false" fetchpriority="high">
+        <div class="counter__shelf" aria-hidden="true">${'<img src="assets/client/bottle-front.webp" alt="" width="560" height="1030">'.repeat(6)}</div>
+        <img class="counter__bottle" src="assets/client/bottle-front.webp" width="560" height="1030" alt="${t.hero.alt}" draggable="false" fetchpriority="high">
         <div class="pricetag" aria-hidden="true"><span class="pricetag__hole"></span><small>${t.hero.tagTop}</small><strong>₹1,200</strong><small>${t.hero.itemNote} · ${t.hero.tagNote}</small></div>
         <p class="counter__drag" aria-hidden="true">${ico('rotate')}${t.hero.drag}</p>
       </div>
@@ -328,7 +336,7 @@ ${t.nav.map(([href, label]) => `      <a href="${href}">${label}</a>`).join('\n'
         </form>
       </div>
     </div>
-    <div class="counter__wood" aria-hidden="true"></div>
+    <div class="counter__wood" aria-hidden="true"><span class="counter__top"></span></div>
   </section>
 
   <section class="dose" id="tarika" aria-labelledby="dose-h">
@@ -347,7 +355,8 @@ ${t.dose.flow.map(([art, big, small], i) => `        <li class="flow__step">
       <p class="flow__cost">${t.dose.cost[0]} <strong>${t.dose.cost[1]}</strong></p>
       <ol class="steps">
 ${t.dose.steps.map(([title, body, alt], i) => `        <li class="step">
-          <div class="step__photo">${pimg(['glass', 'spray', 'field'][i], alt, '(min-width: 900px) 360px, 112px')}<span class="step__n">${i + 1}</span></div>
+          <span class="step__n hand" aria-hidden="true">${i + 1}</span>
+          <div class="step__photo">${pimg(['glass', 'spray', 'field'][i], alt, '(min-width: 900px) 200px, 96px')}</div>
           <div class="step__text"><h3>${title}</h3><p>${body}</p></div>
         </li>`).join('\n')}
       </ol>
@@ -379,7 +388,7 @@ ${t.benefits.items.map(([id, icon, title, body, alt], i) => `        <li class="
       </div>
       <div class="turn" data-turn data-start="0">
         <div class="turn__stage">
-          <img class="turn__img" src="assets/client/cut/c00.webp" width="480" height="887" alt="${t.bottle.alt}" draggable="false" loading="lazy">
+          <img class="turn__img" src="assets/client/cut/c00.webp" width="480" height="883" alt="${t.bottle.alt}" draggable="false" loading="lazy">
           <div class="turn__disc" aria-hidden="true"></div>
         </div>
         <div class="turn__controls">
@@ -401,6 +410,7 @@ ${t.bottle.facts.map(([k, v]) => `        <div><dt>${k}</dt><dd>${v}</dd></div>`
       <div class="head">
         <h2 id="hisab-h">${t.calc.h2}</h2>
         <p>${t.calc.sub}</p>
+        <p class="sum-line" aria-label="${t.calc.row}">${t.calc.eq.map((x) => `<span>${x}</span>`).join('')}</p>
       </div>
       <div class="pad" data-calc>
         <p class="pad__title"><span>${t.form.billHead}</span><span>${t.calc.bill}</span></p>
@@ -420,8 +430,7 @@ ${t.bottle.facts.map(([k, v]) => `        <div><dt>${k}</dt><dd>${v}</dd></div>`
             <button type="button" class="qty__btn" data-step="1" aria-label="${t.calc.more}: ${t.calc.sprays}">${ico('plus')}</button>
           </div>
         </div>
-        <div class="capsules" data-capsules aria-hidden="true"></div>
-        <p class="pad__rule">${t.calc.row}</p>
+        <div class="capsules" data-capsules aria-hidden="true">${[0, 1].map((r) => `<div class="capsules__bottle">${Array.from({ length: 30 }, (_, c) => `<span class="cap${r * 30 + c < 40 ? ' is-lit' : ''}"></span>`).join('')}</div>`).join('')}</div>
         <dl class="pad__sum" aria-live="polite">
           <div><dt>${t.calc.rTanks}</dt><dd class="hand" data-out="tanks">40</dd></div>
           <div><dt>${t.calc.rBottles}</dt><dd class="hand" data-out="bottles">2</dd></div>
@@ -461,9 +470,12 @@ ${t.faq.items.map(([id, q, a], i) => `        <details class="faq__item" id="faq
           <li>${ico('shield')}${t.lang === 'hi' ? 'WHO-GMP प्लांट में बना' : 'Made in a WHO-GMP plant'}</li>
         </ul>
       </div>
-      <!-- the order goes to the client's form service once data-endpoint holds its address; until then the mailto
-           below is a stand-in (order@krishijal.example) and no "sent" line is shown -->
-      <form class="slip slip--bill" action="mailto:order@krishijal.example" method="post" enctype="text/plain" data-endpoint="" data-order novalidate
+      <!-- ORDER_ENDPOINT (top of this file) holds the client's form service; while it is empty the slip says it is a
+           preview and sends nothing -->
+      <div class="order__sheets">
+      <span class="slip__carbon" aria-hidden="true"></span>
+      <form class="slip slip--bill" action="${ORDER_ENDPOINT || '#order'}" method="post" data-endpoint="${ORDER_ENDPOINT}" data-order novalidate
+            data-msg-preview="${t.form.preview}"
             data-msg-sending="${t.form.sending}" data-msg-sent="${t.form.sent}" data-msg-failed="${t.form.failed}" data-msg-errors="${t.form.errors(9).replace('9', '{n}')}">
         <p class="slip__head"><span>${t.form.billHead}</span><span>${t.form.billNo}</span></p>
         ${field(t, 'name', 'name', 'text', 'name')}
@@ -483,7 +495,9 @@ ${t.faq.items.map(([id, q, a], i) => `        <details class="faq__item" id="faq
         <button class="btn btn--green btn--wide btn--tall" type="submit">${t.order}${ico('arrow')}</button>
         <p class="slip__status" role="status" data-status></p>
         <p class="slip__note">${t.form.note}</p>
+        ${ORDER_ENDPOINT ? '' : `<p class="slip__preview">${t.form.previewNote}</p>`}
       </form>
+      </div>
     </div>
   </section>
 </main>
