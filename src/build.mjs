@@ -67,9 +67,11 @@ const T = {
       stamp: ['डिलीवरी', 'पर', 'भुगतान'],
       tagTop: 'MRP', tagNote: 'सभी टैक्स सहित', tagPer: '₹40 प्रति टंकी',
       line: ['जड़ें मज़बूत', 'उपज ज़्यादा', 'मिट्टी की सेहत'],
+      perTank: ['₹40', 'प्रति टंकी'], codBadge: 'डिलीवरी पर भुगतान',
+      fieldAlt: 'धूप में चमकता हरा धान का खेत, ऊपर नीला आसमान और सफ़ेद बादल',
       cod: 'पैसे बोतल मिलने पर · ऑर्डर फ़ोन पर पक्का',
       trust: ['WHO-GMP प्लांट में बना', 'ISO 9001:2015', 'मेक इन इंडिया'],
-      alt: 'कृषिजल की बोतल दुकान के काउंटर पर, हरा-सुनहरा लेबल', drag: 'बोतल को उंगली से घुमाएं',
+      alt: 'धान के खेत में खड़ी कृषिजल की बोतल, हरा-सुनहरा लेबल', drag: 'बोतल को उंगली से घुमाएं',
     },
     dose: {
       h2: 'छिड़काव का तरीका',
@@ -169,9 +171,11 @@ const T = {
       stamp: ['Cash', 'on', 'delivery'],
       tagTop: 'MRP', tagNote: 'all taxes included', tagPer: '₹40 per tank',
       line: ['Stronger roots', 'More yield', 'Healthier soil'],
+      perTank: ['₹40', 'per tank'], codBadge: 'Cash on delivery',
+      fieldAlt: 'A sunlit green paddy field under a blue sky with white clouds',
       cod: 'Pay when the bottle arrives · confirmed on the phone',
       trust: ['Made in a WHO-GMP plant', 'ISO 9001:2015', 'Make in India'],
-      alt: 'The KrishiJal bottle on a shop counter, green and gold label', drag: 'Turn the bottle with a finger',
+      alt: 'The KrishiJal bottle standing in a paddy field, green and gold label', drag: 'Turn the bottle with a finger',
     },
     dose: {
       h2: 'How to spray it',
@@ -315,47 +319,30 @@ ${t.nav.map(([href, label]) => `      <a href="${href}">${label}</a>`).join('\n'
 </header>
 
 <main id="main">
-  <!-- the hero is the krishi kendra's shop front: the painted fascia board, the rolled-up shutter, the stocked
-       shelves and the counter with the bottle (cut out of the client's 360° film, assets/client/cut/c00-c79.webp) -->
-  <section class="shopfront" aria-labelledby="hero-h">
-    <div class="fascia">
-      <div class="wrap fascia__board">
-        <span class="fascia__bolt" aria-hidden="true"></span><span class="fascia__bolt" aria-hidden="true"></span>
+  <!-- the hero: the bottle (cut out of the client's 360° film, assets/client/cut/c00-c79.webp) standing in a sunlit
+       paddy field under a blue sky. The field is a stand-in photograph (credits.html) for the client's own -->
+  <section class="fieldhero" aria-labelledby="hero-h">
+    <picture class="fieldhero__photo">
+      <source media="(max-width: 639px)" srcset="assets/client/hero-paddy-phone.webp" width="780" height="1560">
+      <img src="assets/client/hero-paddy-1600.webp" srcset="assets/client/hero-paddy-1600.webp 1600w, assets/client/hero-paddy-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="${t.hero.fieldAlt}" fetchpriority="high" data-source="stand-in" data-subject="paddy field and sky">
+    </picture>
+    <div class="wrap fieldhero__grid">
+      <div class="board">
         <h1 id="hero-h">${t.hero.h1}</h1>
-        <p class="fascia__line">${t.hero.line.map((x) => `<span>${ico('check')}${x}</span>`).join('')}</p>
-        <p class="fascia__sub">${t.hero.sub}</p>
+        <p class="board__line">${t.hero.line.map((x) => `<span>${ico('check')}${x}</span>`).join('')}</p>
       </div>
-    </div>
-    <div class="shutter" aria-hidden="true"></div>
-    <div class="shop">
-      <div class="shop__stock" aria-hidden="true">
-        <div class="shop__shelf">${[0, 76, 4, 0, 78, 2, 0, 74, 6, 0, 4, 78, 0, 2, 76, 0].map((f) => `<img src="assets/client/cut/c${String(f).padStart(2, '0')}.webp" alt="" width="480" height="883" loading="lazy">`).join('')}</div>
-        <div class="shop__shelf shop__shelf--low">${[2, 0, 78, 4, 0, 76, 0, 6, 0, 78, 0, 4, 2, 0, 74, 0].map((f) => `<img src="assets/client/cut/c${String(f).padStart(2, '0')}.webp" alt="" width="480" height="883" loading="lazy">`).join('')}</div>
+      <div class="fieldhero__stage" data-hero-bottle>
+        <img class="fieldhero__bottle" src="assets/client/bottle-front.webp" width="560" height="1030" alt="${t.hero.alt}" draggable="false" fetchpriority="high">
+        <div class="pricetag" aria-hidden="true"><span class="pricetag__hole"></span><small>${t.hero.tagTop}</small><strong>₹1,200</strong><small>${t.hero.itemNote}</small></div>
+        <p class="fieldhero__drag" aria-hidden="true">${ico('rotate')}${t.hero.drag}</p>
       </div>
-      <div class="wrap shop__grid">
-        <div class="shop__stage" data-hero-bottle>
-          <img class="shop__bottle" src="assets/client/bottle-front.webp" width="560" height="1030" alt="${t.hero.alt}" draggable="false" fetchpriority="high">
-          <div class="pricetag" aria-hidden="true"><span class="pricetag__hole"></span><small>${t.hero.tagTop}</small><strong>₹1,200</strong><small>${t.hero.tagPer}</small></div>
-          <p class="shop__drag" aria-hidden="true">${ico('rotate')}${t.hero.drag}</p>
-        </div>
-        <div class="shop__counter" aria-hidden="true"><span class="shop__counter-top"></span></div>
-        <div class="shop__copy">
-          <form class="slip slip--strip" action="#order" data-quick-order>
-            <div class="slip__row">
-              <span class="slip__item"><span>${t.hero.item}</span><small>${t.hero.itemNote} · ${t.hero.tagNote}</small></span>
-              <div class="qty" role="group" aria-label="${t.hero.qtyLabel}">
-                <button type="button" class="qty__btn" data-qty-step="-1" aria-label="${t.hero.less}">${ico('minus')}</button>
-                <output class="qty__n hand" data-qty-out aria-live="polite">1</output>
-                <button type="button" class="qty__btn" data-qty-step="1" aria-label="${t.hero.more}">${ico('plus')}</button>
-              </div>
-            </div>
-            <div class="slip__row slip__row--total"><span>${t.hero.total}</span><strong class="hand" data-total>₹1,200</strong></div>
-            <span class="stamp" aria-label="${t.hero.stamp.join(' ')}"><span>${t.hero.stamp.join('</span><span>')}</span></span>
-            <button class="btn btn--green btn--wide" type="submit">${t.order}${ico('arrow')}</button>
-            <p class="slip__cod">${t.hero.cod}</p>
-          </form>
-          <ul class="shop__trust">${t.hero.trust.map((x, i) => `<li>${ico(['shield', 'check', 'check'][i])}${x}</li>`).join('')}</ul>
-        </div>
+      <div class="fieldhero__actions">
+        <ul class="badges">
+          <li class="badge"><strong>${t.hero.perTank[0]}</strong>${t.hero.perTank[1]}</li>
+          <li class="badge">${ico('truck')}${t.hero.codBadge}</li>
+        </ul>
+        <a class="btn btn--green btn--wide fieldhero__order" href="#order">${t.order}${ico('arrow')}</a>
+        <ul class="fieldhero__trust">${t.hero.trust.map((x, i) => `<li>${ico(['shield', 'check', 'check'][i])}${x}</li>`).join('')}</ul>
       </div>
     </div>
   </section>

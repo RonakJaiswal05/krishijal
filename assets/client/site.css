@@ -82,93 +82,72 @@ input { caret-color: var(--blue); }
   .sign__order { min-height: 48px; padding: 0 22px; font-size: 22px; }
 }
 
-/* ---------------------------------------------------------------- the hero: the krishi kendra's shop front, seen from the
-   street. The painted fascia board carries the headline, the shutter is rolled up, the shelves are stocked and the bottle
-   stands on the counter beside the bill pad */
-.shopfront { position: relative; overflow: hidden; background: var(--wall); color: var(--on-green); }
-/* the painted fascia board */
-.fascia { background: var(--sun); border-top: 6px solid var(--green-deep); border-bottom: 8px solid var(--green); }
-.fascia__board { position: relative; display: grid; gap: 8px; padding-block: 14px 16px; }
-.fascia h1 { font: 700 clamp(44px, 12.4vw, 120px)/.95 var(--display); color: var(--green-deep); letter-spacing: -0.005em; white-space: nowrap; }
-.fascia h1 span { display: inline-block; padding: .06em .2em 0; border-radius: 8px; background: var(--green); color: var(--sun); }
-.fascia__line { display: flex; flex-wrap: wrap; gap: 2px 14px; font: 700 17px/1.3 var(--text); color: var(--green-deep); }
-.fascia__line span { display: inline-flex; align-items: center; gap: 4px; }
-.fascia__line .ico { width: 18px; height: 18px; stroke-width: 3.3; color: var(--green); }
-.fascia__sub { display: none; }
-/* the board's bolts, in the gutter either side */
-.fascia__bolt { position: absolute; top: 50%; width: 10px; height: 10px; translate: 0 -50%; border-radius: 50%; background: var(--green-deep); border: 2px solid var(--sun-deep); }
-.fascia__bolt:first-child { left: -15px; }
-.fascia__bolt:nth-child(2) { right: -15px; }
-/* the rolled-up shutter; on load it rolls up once, as the shop opens */
-.shutter { position: relative; z-index: 4; height: 18px; background: repeating-linear-gradient(180deg, var(--green-lit) 0 3px, var(--green-deep) 3px 6px); border-bottom: 3px solid var(--green-deep); }
-.shutter::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 300px; background: inherit; border-bottom: 4px solid var(--green-deep);
-  transform-origin: 50% 0; transform: scaleY(.06); opacity: 0; animation: kj-shutter 1.15s var(--ease) .1s both; pointer-events: none; }
-@keyframes kj-shutter { 0% { transform: scaleY(1); opacity: 1; } 85% { opacity: 1; } 100% { transform: scaleY(.06); opacity: 0; } }
-/* the shop: its back wall with two stocked shelves, the bottle, the counter, the bill */
-.shop { position: relative; }
-.shop__stock { position: absolute; left: 0; right: 0; top: 12px; display: grid; gap: 24px; pointer-events: none; }
-.shop__shelf { display: flex; justify-content: center; gap: 2px; overflow: hidden; align-items: flex-end; height: 80px; padding: 0 6px; border-bottom: 9px solid var(--wood);
-  box-shadow: 0 6px 0 -2px var(--wood-deep), 0 14px 12px -10px rgb(0 0 0 / .5); }
-.shop__shelf img { height: 70px; width: auto; filter: drop-shadow(0 6px 5px rgb(0 0 0 / .35)); }
-.shop__shelf--low { display: none; }
-.shop__grid { position: relative; z-index: 2; display: grid; }
-.shop__stage { position: relative; z-index: 2; height: 264px; display: grid; justify-items: center; align-items: end; touch-action: pan-y; }
-.shop__bottle { position: relative; z-index: 2; height: 236px; width: auto; max-width: none; translate: -14% 0; cursor: grab; user-select: none; -webkit-user-drag: none;
-  filter: drop-shadow(0 16px 12px rgb(0 0 0 / .45)); }
-.shop__stage::after { content: ""; position: absolute; z-index: 1; bottom: -10px; left: 50%; width: 160px; height: 22px; translate: -62% 0; border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(40 20 6 / .62), rgb(40 20 6 / 0)); }
-.shop__drag { display: none; }
-/* the price tag, tied to the bottle's neck; it swings once on load */
-.pricetag { position: absolute; z-index: 3; right: 0; top: 70px; display: grid; justify-items: start; gap: 2px; padding: 8px 12px 8px 26px;
+/* ---------------------------------------------------------------- the hero: the bottle standing in a sunlit paddy field.
+   Every word sits on a solid surface (the painted board, the badges, the button, the trust bar), never on the sky */
+.fieldhero { position: relative; isolation: isolate; overflow: hidden; display: grid; min-height: calc(100svh - 69px); background: #6fa6dc; color: var(--ink); }
+.fieldhero__photo { position: absolute; inset: 0; z-index: -1; }
+.fieldhero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.fieldhero__grid { position: relative; display: grid; grid-template-areas: "board" "stage" "actions"; align-content: start; padding-block: 16px 20px; }
+/* the headline on a painted sun-yellow board */
+.board { grid-area: board; justify-self: start; max-width: 100%; padding: 10px 14px 12px; border: 3px solid var(--green-deep); border-radius: 12px; background: var(--sun);
+  box-shadow: 0 16px 28px -16px rgb(10 56 32 / .75); }
+.board h1 { font: 700 clamp(40px, 11.6vw, 104px)/.95 var(--display); color: var(--green-deep); letter-spacing: -0.005em; white-space: nowrap; }
+.board h1 span { display: inline-block; padding: .06em .2em 0; border-radius: 8px; background: var(--green); color: var(--sun); }
+.board__line { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 2px 12px; font: 700 16px/1.3 var(--text); color: var(--green-deep); }
+.board__line span { display: inline-flex; align-items: center; gap: 4px; }
+.board__line .ico { width: 18px; height: 18px; stroke-width: 3.3; color: var(--green); }
+/* the bottle standing in the crop, its price tag on the neck */
+.fieldhero__stage { grid-area: stage; position: relative; height: 318px; display: grid; justify-items: center; align-items: end; touch-action: pan-y; }
+.fieldhero__bottle { position: relative; z-index: 2; height: 292px; width: auto; max-width: none; translate: -12% 0; cursor: grab; user-select: none; -webkit-user-drag: none;
+  filter: drop-shadow(0 18px 14px rgb(0 0 0 / .42)); }
+.fieldhero__stage::after { content: ""; position: absolute; z-index: 1; bottom: -8px; left: 50%; width: 180px; height: 24px; translate: -60% 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(16 40 10 / .62), rgb(16 40 10 / 0)); }
+.fieldhero__drag { display: none; }
+.pricetag { position: absolute; z-index: 3; right: 2%; top: 78px; display: grid; justify-items: start; gap: 2px; padding: 8px 12px 8px 26px;
   background: var(--red); color: #fff; border-radius: 4px 10px 10px 4px; clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 50%);
-  transform-origin: 6px 50%; rotate: 8deg; animation: kj-swing 1.8s var(--ease) .5s both; }
-.pricetag__hole { position: absolute; left: 10px; top: 50%; width: 9px; height: 9px; translate: 0 -50%; border-radius: 50%; background: var(--green-deep); }
+  transform-origin: 6px 50%; rotate: 8deg; animation: kj-swing 1.8s var(--ease) .4s both; }
+.pricetag__hole { position: absolute; left: 10px; top: 50%; width: 9px; height: 9px; translate: 0 -50%; border-radius: 50%; background: var(--paper-lite); }
 .pricetag small { font: 700 13px/1.2 var(--text); letter-spacing: .01em; }
 .pricetag strong { font: 700 32px/1 var(--display); }
-.shop__stage::before { content: ""; position: absolute; z-index: 3; right: 136px; top: 92px; width: 30px; height: 2px; background: rgb(255 255 255 / .75); rotate: -18deg; transform-origin: 100% 50%; }
+.fieldhero__stage::before { content: ""; position: absolute; z-index: 3; right: calc(2% + 128px); top: 100px; width: 34px; height: 2px; background: rgb(255 255 255 / .9); rotate: -18deg; transform-origin: 100% 50%; }
 @keyframes kj-swing { 0% { rotate: -18deg; } 35% { rotate: 14deg; } 60% { rotate: 3deg; } 80% { rotate: 9deg; } 100% { rotate: 8deg; } }
-/* the counter: a top seen in perspective, then its front; the bottle stands into the top */
-.shop__counter { position: relative; z-index: 1; height: 58px; margin: -18px calc(50% - 50vw) 0; background: var(--wood); border-top: 22px solid transparent; border-bottom: 8px solid var(--wood-deep); }
-.shop__counter-top { position: absolute; left: 0; right: 0; top: -22px; height: 22px; background: var(--wood-top); clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%); }
-.shop__copy { position: relative; z-index: 2; padding-block: 18px 24px; background: var(--green-deep); margin-inline: calc(50% - 50vw); padding-inline: var(--gut); }
-.slip__cod { font: 600 14px/1.35 var(--text); color: var(--ink-soft); text-align: center; }
-.shop__trust { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font: 600 14px/1.3 var(--text); color: var(--on-green); }
-.shop__trust li { display: inline-flex; align-items: center; gap: 6px; }
-.shop__trust .ico { width: 18px; height: 18px; color: var(--sun); stroke-width: 2.9; }
-@media (prefers-reduced-motion: reduce) { .shutter::after { display: none; } }
+/* the offer and the order */
+.fieldhero__actions { grid-area: actions; display: grid; gap: 10px; margin-top: 16px; }
+.badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.badge { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 6px 16px; border-radius: 999px; background: #fff; color: var(--green-deep);
+  font: 700 16px/1.15 var(--text); box-shadow: 0 8px 16px -10px rgb(0 0 0 / .55); }
+.badge strong { font: 700 28px/1 var(--display); color: var(--red); }
+.badge .ico { width: 22px; height: 22px; color: var(--green); stroke-width: 2.6; }
+.fieldhero__order { min-height: 58px; font-size: 26px; }
+.fieldhero__trust { list-style: none; margin: 0; padding: 9px 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; border-radius: 12px;
+  background: var(--green-deep); color: var(--on-green); font: 600 14px/1.3 var(--text); }
+.fieldhero__trust li { display: inline-flex; align-items: center; gap: 6px; }
+.fieldhero__trust .ico { width: 18px; height: 18px; color: var(--sun); stroke-width: 2.9; }
 @media (min-width: 900px) {
-  .fascia { border-top-width: 8px; border-bottom-width: 12px; }
-  .fascia__board { grid-template-columns: auto minmax(0, 1fr); column-gap: 56px; align-items: center; padding-block: 24px 26px; }
-  .fascia h1 { grid-row: 1 / span 2; font-size: clamp(72px, 7.4vw, 112px); }
-  .fascia__line { font-size: 20px; gap: 4px 22px; }
-  .fascia__line .ico { width: 22px; height: 22px; stroke-width: 2.7; }
-  .fascia__sub { display: block; font-size: 18px; line-height: 1.45; color: var(--ink-soft); max-width: 46ch; }
-  .fascia__bolt { width: 14px; height: 14px; }
-  .fascia__bolt:first-child { left: -26px; }
-  .fascia__bolt:nth-child(2) { right: -26px; }
-  .shutter { height: 26px; }
-  .shop__stock { top: 22px; gap: 34px; }
-  .shop__shelf { height: 124px; padding: 0 2%; gap: 4px; }
-  .shop__shelf img:nth-child(4n) { margin-right: 18px; }
-  .shop__shelf img { height: 108px; }
-  .shop__shelf--low { display: flex; }
-  .shop__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "copy stage" "counter counter"; align-items: end; column-gap: 48px; }
-  .shop__stage { grid-area: stage; height: min(60svh, 540px); }
-  .shop__bottle { height: min(54svh, 488px); translate: 0 0; }
-  .shop__stage::after { width: 300px; height: 34px; bottom: -14px; translate: -50% 0; }
-  .shop__counter { grid-area: counter; height: 92px; margin-top: -30px; border-top-width: 36px; }
-  .shop__counter-top { top: -36px; height: 36px; clip-path: polygon(2% 0, 98% 0, 100% 100%, 0 100%); }
-  .shop__copy { grid-area: copy; align-self: end; margin: 0; padding: 0 0 46px; background: none; }
-  .slip--strip { margin-top: 0; }
-  .shop__trust { justify-content: flex-start; font-size: 15px; }
-  .pricetag { top: 18%; right: 4%; padding: 14px 20px 14px 38px; }
+  .fieldhero { min-height: calc(100svh - 83px); }
+  .fieldhero__photo img { object-position: 50% 42%; }
+  .fieldhero__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); grid-template-areas: "board stage" "actions stage"; grid-template-rows: auto 1fr;
+    column-gap: 40px; padding-block: 56px 0; }
+  .board { padding: 18px 26px 20px; border-width: 4px; }
+  .board h1 { font-size: clamp(68px, 6.8vw, 104px); }
+  .board__line { font-size: 20px; gap: 4px 22px; }
+  .board__line .ico { width: 22px; height: 22px; stroke-width: 2.7; }
+  .fieldhero__actions { align-self: start; margin-top: 26px; max-width: 520px; gap: 14px; }
+  .badge { font-size: 18px; min-height: 52px; padding: 8px 20px; }
+  .badge strong { font-size: 32px; }
+  .fieldhero__trust { justify-content: flex-start; width: fit-content; font-size: 15px; }
+  .fieldhero__stage { height: min(76svh, 720px); align-self: end; }
+  .fieldhero__bottle { height: min(66svh, 600px); translate: 0 0; margin-bottom: 40px; }
+  .fieldhero__stage::after { width: 320px; height: 38px; bottom: 24px; translate: -50% 0; }
+  .pricetag { top: 18%; right: 0; padding: 14px 20px 14px 38px; }
   .pricetag strong { font-size: 52px; }
   .pricetag small { font-size: 15px; }
-  .shop__stage::before { right: calc(4% + 196px); top: calc(18% + 48px); width: 90px; }
-  .shop__drag { display: flex; align-items: center; gap: 8px; position: absolute; z-index: 3; bottom: -58px; left: 50%; translate: -50% 0; margin: 0;
-    font-size: 14px; color: #f6e6d2; white-space: nowrap; }
-  .shop__drag .ico { width: 18px; height: 18px; }
+  .fieldhero__stage::before { right: 196px; top: calc(18% + 48px); width: 96px; }
+  .fieldhero__drag { display: flex; align-items: center; gap: 8px; position: absolute; z-index: 3; bottom: 0; left: 50%; translate: -50% 0; margin: 0 0 8px;
+    padding: 6px 14px; border-radius: 999px; background: var(--green-deep); color: var(--on-green); font-size: 14px; white-space: nowrap; }
+  .fieldhero__drag .ico { width: 18px; height: 18px; color: var(--sun); }
 }
+@media (prefers-reduced-motion: reduce) { .pricetag { animation: none; } }
 
 /* ---------------------------------------------------------------- the bill paper (the strip, the steps, the calculator, the order) */
 .slip, .pad, .steps { position: relative; background-color: var(--paper); color: var(--ink); border-radius: 6px;
@@ -177,13 +156,11 @@ input { caret-color: var(--blue); }
 /* the perforated top edge torn from the bill book */
 .slip::before, .pad::before, .steps::before { content: ""; position: absolute; left: 0; right: 0; top: -6px; height: 12px;
   background: radial-gradient(circle at 7px 6px, var(--bg-behind, var(--green)) 4px, transparent 4.5px) 0 0 / 14px 12px repeat-x; }
-.slip--strip { margin-top: 0; padding: 16px; display: grid; gap: 4px; --bg-behind: var(--green-deep); }
 .slip__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 42px; }
 .slip__item { display: grid; font: 700 18px/1.2 var(--text); }
 .slip__item small { font-weight: 400; font-size: 15px; color: var(--ink-soft); }
 .slip__row--total { font: 600 17px/1 var(--text); }
 .slip__row--total .hand { font-size: 30px; }
-.slip--strip .btn { margin-top: 10px; }
 .qty { display: flex; align-items: center; gap: 8px; }
 .qty__btn { -webkit-tap-highlight-color: transparent; touch-action: manipulation; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--green); background: var(--paper-lite); color: var(--green); cursor: pointer;
   transition: background-color 140ms, color 140ms, transform 120ms var(--ease); }
@@ -197,8 +174,6 @@ input { caret-color: var(--blue); }
 .stamp { position: absolute; width: 70px; height: 70px; display: grid; place-content: center; text-align: center; border-radius: 50%;
   border: 3px double var(--stamp); color: var(--stamp); font: 700 11.5px/1.05 var(--text); rotate: -14deg; pointer-events: none; mix-blend-mode: multiply; }
 .stamp span { display: block; }
-.slip--strip .stamp { top: 60px; left: 34%; }
-@media (min-width: 900px) { .slip--strip { max-width: 470px; margin-top: 30px; padding: 20px 22px; } .slip--strip .stamp { top: 60px; left: 42%; } }
 
 /* ---------------------------------------------------------------- section heads */
 section { scroll-margin-top: 8px; }
