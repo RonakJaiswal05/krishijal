@@ -8,11 +8,11 @@ Preview: https://ronakjaiswal05.github.io/krishijal/
 - `en.html` is the English page.
 - `privacy.html`, `terms.html` and `credits.html` are small bilingual pages.
 
-## The design: the krishi kendra counter
+## The design
 
-The page is built like the agri-input shop farmers already buy from.
+The first screen is calm; below it, the page is built like the agri-input shop farmers already buy from (signboard green, bill paper, shelf tags, blue "handwriting").
 
-1. **The counter.** The bottle stands on the shop counter with a red MRP tag, under "1 कैप्सूल = 1 टंकी". A bill strip sits below with the bottle count (− 1 +), the total in blue "handwriting", a "डिलीवरी पर भुगतान" stamp and the order button. The bottle turns once on load and can be dragged.
+1. **The first screen.** One picture, one promise, one button. The bottle in sharp focus with a sunlit field soft behind it, the headline "जड़ें मज़बूत, फसल भरपूर", one line on what it is, one line with the numbers (₹1,200 for 30 capsules, ₹40 a tank), the order button and "डिलीवरी पर भुगतान". The bottle turns once on load and can be dragged. The field is a stand-in photograph, re-lit and blurred (`assets/client/hero-field-*.webp`); swap in the client's own photograph when there is one. The maker marks (WHO-GMP, ISO, Make in India) sit in a band just under it.
 2. **How to spray it.** Capsule → glass of water → 15-litre tank, drawn, with the dose flowing along once. Then ₹40 a tank and three photo steps.
 3. **Four benefits.** The label's claims as shelf-talker tags hanging from a shelf.
 4. **Turn the bottle and read it.** Drag, the slider or three buttons (front, how to use, price and batch), with the label facts.

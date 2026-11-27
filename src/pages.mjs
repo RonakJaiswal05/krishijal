@@ -5,12 +5,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const credits = [
-  ['Juntora', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'Wet_rice_paddy_fields_in_Dibrugarh_district,_Assam,_NE_India.jpg', 'adapted: cropped, colour lifted'],
   ['Shixart1985', 'CC BY 2.0', 'https://creativecommons.org/licenses/by/2.0', 'Person_holding_a_rooted_plant_with_soil_outdoors_in_a_garden_on_a_cloudy_day.jpg', ''],
   ['Sastognuti', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'Paddy-field_India.jpg', ''],
   ['Ksheera Piraati', 'CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0', 'Young_seedling_of_tomato_emerging_from_soil_-_India.jpg', ''],
   ['Jagseer S Sidhu', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'Green_Wheat_Fields_in_Punjab.jpg', ''],
-  ['Ahamed Rafid', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'Farmer_01.jpg', ''],
+  ['Ahamed Rafid', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'Farmer_01.jpg', 'also adapted for the opening picture: farmer removed, sky re-lit, blurred'],
   ['ADARSHluck', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'Cabbage_and_mustard_field_in_Koaksar_Village,_Lahul_and_Spiti_dist.,_HP,_India._D35_7647_01.jpg', ''],
   ['Nanditha Gogate, WELL Labs', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'Farmer_manually_harvesting_rice_in_Raichur,_Karnataka.jpg', 'adapted: resized'],
   ['श्रेष्ठ भूपेन्द्र', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'Water_at_glass.jpg', ''],

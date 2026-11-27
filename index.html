@@ -10,7 +10,7 @@
 <meta property="og:description" content="कृषिजल ह्यूमिक और फुल्विक एसिड पाउडर कैप्सूल: 30 कैप्सूल ₹1,200 में, डिलीवरी पर भुगतान। एक कैप्सूल से 15 लीटर की टंकी।">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e4a2a">
+<meta name="theme-color" content="#0a3820">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="alternate" hreflang="en" href="en.html">
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Khand:wght@600;700&family=Kalam:wght@700&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/client/bottle-front.webp">
-<link rel="stylesheet" href="assets/client/site.css?v=mwywam0w">
+<link rel="stylesheet" href="assets/client/site.css?v=mwywyv7e">
 </head>
 <body>
 <a class="skip" href="#main">सीधे जानकारी पर जाएं</a>
@@ -35,38 +35,34 @@
       <a href="#sawal">सवाल</a>
     </nav>
     <a class="sign__lang" href="en.html" hreflang="en" lang="en">English</a>
-    <a class="btn btn--sun sign__order" href="#order">ऑर्डर करें</a>
   </div>
 </header>
 
 <main id="main">
-  <!-- the hero: the bottle (cut out of the client's 360° film, assets/client/cut/c00-c79.webp) standing in a sunlit
-       paddy field under a blue sky. The field is a stand-in photograph (credits.html) for the client's own -->
-  <section class="fieldhero" aria-labelledby="hero-h">
-    <picture class="fieldhero__photo">
-      <source media="(max-width: 639px)" srcset="assets/client/hero-paddy-phone.webp" width="780" height="1560">
-      <img src="assets/client/hero-paddy-1600.webp" srcset="assets/client/hero-paddy-1600.webp 1600w, assets/client/hero-paddy-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="धूप में चमकता हरा धान का खेत, ऊपर नीला आसमान और सफ़ेद बादल" fetchpriority="high" data-source="stand-in" data-subject="paddy field and sky">
+  <!-- the hero: one picture, one promise, one button. The bottle (cut out of the client's 360° film,
+       assets/client/cut/c00-c79.webp) in sharp focus; behind it a sunlit field thrown out of focus (hero-field-*.webp, a
+       stand-in photograph re-lit and blurred, see credits.html). Swap in the client's own field photograph when there is one -->
+  <section class="hero" aria-labelledby="hero-h">
+    <picture class="hero__bg">
+      <source media="(max-width: 699px)" srcset="assets/client/hero-field-phone.webp" width="600" height="1200">
+      <img src="assets/client/hero-field-1600.webp" width="1600" height="900" alt="" fetchpriority="high" data-source="stand-in" data-subject="field and sky, out of focus">
     </picture>
-    <div class="wrap fieldhero__grid">
-      <div class="board">
-        <h1 id="hero-h">1 कैप्सूल = <span>1 टंकी</span></h1>
-        <p class="board__line"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>जड़ें मज़बूत</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>उपज ज़्यादा</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>मिट्टी की सेहत</span></p>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <h1 id="hero-h">जड़ें मज़बूत,<br>फसल भरपूर</h1>
+        <p class="hero__lead">ह्यूमिक और फुल्विक एसिड के पाउडर कैप्सूल। एक कैप्सूल से 15 लीटर की पूरी टंकी।</p>
+        <p class="hero__offer"><strong>₹1,200</strong> में 30 कैप्सूल · हर टंकी सिर्फ़ <strong>₹40</strong></p>
+        <a class="btn btn--green hero__cta" href="#order">ऑर्डर करें<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        <p class="hero__cod"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>डिलीवरी पर भुगतान: पैसे बोतल मिलने पर</p>
       </div>
-      <div class="fieldhero__stage" data-hero-bottle>
-        <img class="fieldhero__bottle" src="assets/client/bottle-front.webp" width="560" height="1030" alt="धान के खेत में खड़ी कृषिजल की बोतल, हरा-सुनहरा लेबल" draggable="false" fetchpriority="high">
-        <div class="pricetag" aria-hidden="true"><span class="pricetag__hole"></span><small>MRP</small><strong>₹1,200</strong><small>30 कैप्सूल</small></div>
-        <p class="fieldhero__drag" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.8 3.4v3.9h-3.9"/><path d="M20 12a8 8 0 0 1-14.3 4.9"/><path d="M5.2 20.6v-3.9h3.9"/></svg>बोतल को उंगली से घुमाएं</p>
-      </div>
-      <div class="fieldhero__actions">
-        <ul class="badges">
-          <li class="badge"><strong>₹40</strong>प्रति टंकी</li>
-          <li class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>डिलीवरी पर भुगतान</li>
-        </ul>
-        <a class="btn btn--green btn--wide fieldhero__order" href="#order">ऑर्डर करें<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-        <ul class="fieldhero__trust"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.2c0 4.5-3 8.3-7 9.8-4-1.5-7-5.3-7-9.8V6z"/><path d="M8.7 12.2l2.3 2.3 4.4-4.6"/></svg>WHO-GMP प्लांट में बना</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>ISO 9001:2015</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>मेक इन इंडिया</li></ul>
+      <div class="hero__stage" data-hero-bottle>
+        <img class="hero__bottle" src="assets/client/bottle-front.webp" width="560" height="1030" alt="कृषिजल की बोतल, हरा-सुनहरा लेबल, पीछे धूप में हरा खेत" draggable="false" fetchpriority="high">
       </div>
     </div>
   </section>
+  <div class="trustbar">
+    <ul class="wrap"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.2c0 4.5-3 8.3-7 9.8-4-1.5-7-5.3-7-9.8V6z"/><path d="M8.7 12.2l2.3 2.3 4.4-4.6"/></svg>WHO-GMP प्लांट में बना</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>ISO 9001:2015</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>मेक इन इंडिया</li></ul>
+  </div>
 
   <section class="dose" id="tarika" aria-labelledby="dose-h">
     <div class="wrap">
@@ -337,6 +333,6 @@
 </div>
 
 <script id="words" type="application/json">{"spare":["एक भी कैप्सूल नहीं बचेगा","{n} कैप्सूल बचेंगे"],"buy":["{n} बोतल ऑर्डर करें","{n} बोतल ऑर्डर करें"],"more":"+{n} बोतल और"}</script>
-<script type="module" src="assets/client/site.js?v=mwywam0w"></script>
+<script type="module" src="assets/client/site.js?v=mwywyv7e"></script>
 </body>
 </html>

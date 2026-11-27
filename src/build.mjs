@@ -61,7 +61,10 @@ const T = {
     nav: [['#fayde', 'फायदे'], ['#tarika', 'तरीका'], ['#botal', 'बोतल'], ['#hisab', 'हिसाब'], ['#sawal', 'सवाल']],
     order: 'ऑर्डर करें',
     hero: {
-      h1: '1 कैप्सूल = <span>1 टंकी</span>',
+      h1: 'जड़ें मज़बूत,<br>फसल भरपूर',
+      lead: 'ह्यूमिक और फुल्विक एसिड के पाउडर कैप्सूल। एक कैप्सूल से 15 लीटर की पूरी टंकी।',
+      offer: '<strong>₹1,200</strong> में 30 कैप्सूल · हर टंकी सिर्फ़ <strong>₹40</strong>',
+      codLine: 'डिलीवरी पर भुगतान: पैसे बोतल मिलने पर',
       sub: 'कृषिजल ह्यूमिक और फुल्विक एसिड का पाउडर कैप्सूल है। एक कैप्सूल घोलकर 15 लीटर की पूरी टंकी छिड़कें।',
       item: '<span translate="no">कृषिजल</span> बोतल', itemNote: '30 कैप्सूल', total: 'कुल', less: 'एक बोतल कम', more: 'एक बोतल ज़्यादा', qtyLabel: 'बोतलें',
       stamp: ['डिलीवरी', 'पर', 'भुगतान'],
@@ -71,7 +74,7 @@ const T = {
       fieldAlt: 'धूप में चमकता हरा धान का खेत, ऊपर नीला आसमान और सफ़ेद बादल',
       cod: 'पैसे बोतल मिलने पर · ऑर्डर फ़ोन पर पक्का',
       trust: ['WHO-GMP प्लांट में बना', 'ISO 9001:2015', 'मेक इन इंडिया'],
-      alt: 'धान के खेत में खड़ी कृषिजल की बोतल, हरा-सुनहरा लेबल', drag: 'बोतल को उंगली से घुमाएं',
+      alt: 'कृषिजल की बोतल, हरा-सुनहरा लेबल, पीछे धूप में हरा खेत', drag: 'बोतल को उंगली से घुमाएं',
     },
     dose: {
       h2: 'छिड़काव का तरीका',
@@ -165,7 +168,10 @@ const T = {
     nav: [['#fayde', 'Benefits'], ['#tarika', 'Method'], ['#botal', 'Bottle'], ['#hisab', 'Calculator'], ['#sawal', 'Questions']],
     order: 'Order now',
     hero: {
-      h1: '1 capsule = <span>1 tank</span>',
+      h1: 'Strong roots.<br>A full harvest.',
+      lead: 'Humic and fulvic acid in powder capsules. One capsule makes a full 15-litre tank.',
+      offer: '<strong>₹1,200</strong> for 30 capsules · just <strong>₹40</strong> a tank',
+      codLine: 'Cash on delivery: pay when the bottle arrives',
       sub: 'KrishiJal is humic and fulvic acid in powder capsules. Dissolve one capsule and spray a full 15-litre tank.',
       item: '<span translate="no">KrishiJal</span> bottle', itemNote: '30 capsules', total: 'Total', less: 'One bottle fewer', more: 'One bottle more', qtyLabel: 'Bottles',
       stamp: ['Cash', 'on', 'delivery'],
@@ -175,7 +181,7 @@ const T = {
       fieldAlt: 'A sunlit green paddy field under a blue sky with white clouds',
       cod: 'Pay when the bottle arrives · confirmed on the phone',
       trust: ['Made in a WHO-GMP plant', 'ISO 9001:2015', 'Make in India'],
-      alt: 'The KrishiJal bottle standing in a paddy field, green and gold label', drag: 'Turn the bottle with a finger',
+      alt: 'The KrishiJal bottle, green and gold label, a sunlit field behind it', drag: 'Turn the bottle with a finger',
     },
     dose: {
       h2: 'How to spray it',
@@ -293,7 +299,7 @@ const page = (t) => `<!doctype html>
 <meta property="og:description" content="${t.desc}">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e4a2a">
+<meta name="theme-color" content="#0a3820">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="alternate" hreflang="${t.otherLang}" href="${t.other}">
@@ -314,38 +320,34 @@ const page = (t) => `<!doctype html>
 ${t.nav.map(([href, label]) => `      <a href="${href}">${label}</a>`).join('\n')}
     </nav>
     <a class="sign__lang" href="${t.other}" hreflang="${t.otherLang}" lang="${t.otherLang}">${t.otherLabel}</a>
-    <a class="btn btn--sun sign__order" href="#order">${t.order}</a>
   </div>
 </header>
 
 <main id="main">
-  <!-- the hero: the bottle (cut out of the client's 360° film, assets/client/cut/c00-c79.webp) standing in a sunlit
-       paddy field under a blue sky. The field is a stand-in photograph (credits.html) for the client's own -->
-  <section class="fieldhero" aria-labelledby="hero-h">
-    <picture class="fieldhero__photo">
-      <source media="(max-width: 639px)" srcset="assets/client/hero-paddy-phone.webp" width="780" height="1560">
-      <img src="assets/client/hero-paddy-1600.webp" srcset="assets/client/hero-paddy-1600.webp 1600w, assets/client/hero-paddy-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="${t.hero.fieldAlt}" fetchpriority="high" data-source="stand-in" data-subject="paddy field and sky">
+  <!-- the hero: one picture, one promise, one button. The bottle (cut out of the client's 360° film,
+       assets/client/cut/c00-c79.webp) in sharp focus; behind it a sunlit field thrown out of focus (hero-field-*.webp, a
+       stand-in photograph re-lit and blurred, see credits.html). Swap in the client's own field photograph when there is one -->
+  <section class="hero" aria-labelledby="hero-h">
+    <picture class="hero__bg">
+      <source media="(max-width: 699px)" srcset="assets/client/hero-field-phone.webp" width="600" height="1200">
+      <img src="assets/client/hero-field-1600.webp" width="1600" height="900" alt="" fetchpriority="high" data-source="stand-in" data-subject="field and sky, out of focus">
     </picture>
-    <div class="wrap fieldhero__grid">
-      <div class="board">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
         <h1 id="hero-h">${t.hero.h1}</h1>
-        <p class="board__line">${t.hero.line.map((x) => `<span>${ico('check')}${x}</span>`).join('')}</p>
+        <p class="hero__lead">${t.hero.lead}</p>
+        <p class="hero__offer">${t.hero.offer}</p>
+        <a class="btn btn--green hero__cta" href="#order">${t.order}${ico('arrow')}</a>
+        <p class="hero__cod">${ico('truck')}${t.hero.codLine}</p>
       </div>
-      <div class="fieldhero__stage" data-hero-bottle>
-        <img class="fieldhero__bottle" src="assets/client/bottle-front.webp" width="560" height="1030" alt="${t.hero.alt}" draggable="false" fetchpriority="high">
-        <div class="pricetag" aria-hidden="true"><span class="pricetag__hole"></span><small>${t.hero.tagTop}</small><strong>₹1,200</strong><small>${t.hero.itemNote}</small></div>
-        <p class="fieldhero__drag" aria-hidden="true">${ico('rotate')}${t.hero.drag}</p>
-      </div>
-      <div class="fieldhero__actions">
-        <ul class="badges">
-          <li class="badge"><strong>${t.hero.perTank[0]}</strong>${t.hero.perTank[1]}</li>
-          <li class="badge">${ico('truck')}${t.hero.codBadge}</li>
-        </ul>
-        <a class="btn btn--green btn--wide fieldhero__order" href="#order">${t.order}${ico('arrow')}</a>
-        <ul class="fieldhero__trust">${t.hero.trust.map((x, i) => `<li>${ico(['shield', 'check', 'check'][i])}${x}</li>`).join('')}</ul>
+      <div class="hero__stage" data-hero-bottle>
+        <img class="hero__bottle" src="assets/client/bottle-front.webp" width="560" height="1030" alt="${t.hero.alt}" draggable="false" fetchpriority="high">
       </div>
     </div>
   </section>
+  <div class="trustbar">
+    <ul class="wrap">${t.hero.trust.map((x, i) => `<li>${ico(['shield', 'check', 'check'][i])}${x}</li>`).join('')}</ul>
+  </div>
 
   <section class="dose" id="tarika" aria-labelledby="dose-h">
     <div class="wrap">

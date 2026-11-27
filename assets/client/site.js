@@ -56,10 +56,10 @@ function dragTurn(img, onFrame, getFrame) {
   img.addEventListener('lostpointercapture', end);
 }
 
-/* ------------------------------------------------------------ the bottle on the counter: one turn on load, then by hand */
+/* ------------------------------------------------------------ the hero bottle: one turn on load, then by hand */
 const stage = document.querySelector('[data-hero-bottle]');
 if (stage) {
-  const img = stage.querySelector('.fieldhero__bottle');
+  const img = stage.querySelector('.hero__bottle');
   const sharp = img.getAttribute('src');
   let cur = 0;
   const draw = (f) => {
@@ -247,7 +247,7 @@ if (form) {
 
 /* ------------------------------------------------------------ the phone's order bar: after the counter, never over the slip */
 const bar = document.querySelector('[data-bar]');
-const counter = document.querySelector('.fieldhero');
+const counter = document.querySelector('.hero');
 const slip = document.getElementById('order');
 if (bar && counter && slip) {
   let pastCounter = false, atSlip = false;

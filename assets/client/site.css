@@ -5,7 +5,8 @@
   --green: #0e4a2a;
   --green-deep: #0a3820;
   --green-lit: #1a6a3f;
-  --wall: #11502f;
+  --sky: #a9c9e6;
+  --field-ink: #1d3d29;
   --sun: #ffd84c;
   --sun-deep: #f2c230;
   --sun-hover: #ffe175;
@@ -68,86 +69,64 @@ input { caret-color: var(--blue); }
 .btn--tall { min-height: 60px; font-size: 26px; }
 
 /* ---------------------------------------------------------------- signboard header */
-.sign { position: relative; z-index: 20; background: var(--green-deep); border-bottom: 5px solid var(--sun); }
+.sign { position: relative; z-index: 20; background: var(--green-deep); }
 .sign__in { display: flex; align-items: center; gap: 12px; min-height: 64px; }
 .sign__logo img { height: 40px; width: auto; }
 .sign__nav { display: none; }
-.sign__lang { margin-left: auto; color: var(--on-green); font: 600 16px/1 var(--text); text-decoration: none; padding: 14px 6px; }
-.sign__order { min-height: 44px; padding: 0 16px; font-size: 20px; }
+.sign__lang { margin-left: auto; margin-right: -6px; color: var(--on-green); font: 600 16px/1 var(--text); text-decoration: none; padding: 14px 6px; }
 @media (min-width: 900px) {
   .sign__in { min-height: 78px; gap: 28px; }
   .sign__logo img { height: 50px; }
   .sign__nav { display: flex; gap: 26px; margin-left: 24px; }
   .sign__nav a { color: var(--on-green); font: 600 17px/1 var(--text); text-decoration: none; padding: 10px 0; background: linear-gradient(var(--sun), var(--sun)) 0 100% / 0 2px no-repeat; transition: background-size 220ms var(--ease), color 160ms; }
-  .sign__order { min-height: 48px; padding: 0 22px; font-size: 22px; }
 }
 
-/* ---------------------------------------------------------------- the hero: the bottle standing in a sunlit paddy field.
-   Every word sits on a solid surface (the painted board, the badges, the button, the trust bar), never on the sky */
-.fieldhero { position: relative; isolation: isolate; overflow: hidden; display: grid; min-height: calc(100svh - 69px); background: #6fa6dc; color: var(--ink); }
-.fieldhero__photo { position: absolute; inset: 0; z-index: -1; }
-.fieldhero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
-.fieldhero__grid { position: relative; display: grid; grid-template-areas: "board" "stage" "actions"; align-content: start; padding-block: 16px 20px; }
-/* the headline on a painted sun-yellow board */
-.board { grid-area: board; justify-self: start; max-width: 100%; padding: 10px 14px 12px; border: 3px solid var(--green-deep); border-radius: 12px; background: var(--sun);
-  box-shadow: 0 16px 28px -16px rgb(10 56 32 / .75); }
-.board h1 { font: 700 clamp(40px, 11.6vw, 104px)/.95 var(--display); color: var(--green-deep); letter-spacing: -0.005em; white-space: nowrap; }
-.board h1 span { display: inline-block; padding: .06em .2em 0; border-radius: 8px; background: var(--green); color: var(--sun); }
-.board__line { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 2px 12px; font: 700 16px/1.3 var(--text); color: var(--green-deep); }
-.board__line span { display: inline-flex; align-items: center; gap: 4px; }
-.board__line .ico { width: 18px; height: 18px; stroke-width: 3.3; color: var(--green); }
-/* the bottle standing in the crop, its price tag on the neck */
-.fieldhero__stage { grid-area: stage; position: relative; height: 318px; display: grid; justify-items: center; align-items: end; touch-action: pan-y; }
-.fieldhero__bottle { position: relative; z-index: 2; height: 292px; width: auto; max-width: none; translate: -12% 0; cursor: grab; user-select: none; -webkit-user-drag: none;
-  filter: drop-shadow(0 18px 14px rgb(0 0 0 / .42)); }
-.fieldhero__stage::after { content: ""; position: absolute; z-index: 1; bottom: -8px; left: 50%; width: 180px; height: 24px; translate: -60% 0; border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(16 40 10 / .62), rgb(16 40 10 / 0)); }
-.fieldhero__drag { display: none; }
-.pricetag { position: absolute; z-index: 3; right: 2%; top: 78px; display: grid; justify-items: start; gap: 2px; padding: 8px 12px 8px 26px;
-  background: var(--red); color: #fff; border-radius: 4px 10px 10px 4px; clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 50%);
-  transform-origin: 6px 50%; rotate: 8deg; animation: kj-swing 1.8s var(--ease) .4s both; }
-.pricetag__hole { position: absolute; left: 10px; top: 50%; width: 9px; height: 9px; translate: 0 -50%; border-radius: 50%; background: var(--paper-lite); }
-.pricetag small { font: 700 13px/1.2 var(--text); letter-spacing: .01em; }
-.pricetag strong { font: 700 32px/1 var(--display); }
-.fieldhero__stage::before { content: ""; position: absolute; z-index: 3; right: calc(2% + 128px); top: 100px; width: 34px; height: 2px; background: rgb(255 255 255 / .9); rotate: -18deg; transform-origin: 100% 50%; }
-@keyframes kj-swing { 0% { rotate: -18deg; } 35% { rotate: 14deg; } 60% { rotate: 3deg; } 80% { rotate: 9deg; } 100% { rotate: 8deg; } }
-/* the offer and the order */
-.fieldhero__actions { grid-area: actions; display: grid; gap: 10px; margin-top: 16px; }
-.badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.badge { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 6px 16px; border-radius: 999px; background: #fff; color: var(--green-deep);
-  font: 700 16px/1.15 var(--text); box-shadow: 0 8px 16px -10px rgb(0 0 0 / .55); }
-.badge strong { font: 700 28px/1 var(--display); color: var(--red); }
-.badge .ico { width: 22px; height: 22px; color: var(--green); stroke-width: 2.6; }
-.fieldhero__order { min-height: 58px; font-size: 26px; }
-.fieldhero__trust { list-style: none; margin: 0; padding: 9px 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; border-radius: 12px;
-  background: var(--green-deep); color: var(--on-green); font: 600 14px/1.3 var(--text); }
-.fieldhero__trust li { display: inline-flex; align-items: center; gap: 6px; }
-.fieldhero__trust .ico { width: 18px; height: 18px; color: var(--sun); stroke-width: 2.9; }
-@media (min-width: 900px) {
-  .fieldhero { min-height: calc(100svh - 83px); }
-  .fieldhero__photo img { object-position: 50% 42%; }
-  .fieldhero__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); grid-template-areas: "board stage" "actions stage"; grid-template-rows: auto 1fr;
-    column-gap: 40px; padding-block: 56px 0; }
-  .board { padding: 18px 26px 20px; border-width: 4px; }
-  .board h1 { font-size: clamp(68px, 6.8vw, 104px); }
-  .board__line { font-size: 20px; gap: 4px 22px; }
-  .board__line .ico { width: 22px; height: 22px; stroke-width: 2.7; }
-  .fieldhero__actions { align-self: start; margin-top: 26px; max-width: 520px; gap: 14px; }
-  .badge { font-size: 18px; min-height: 52px; padding: 8px 20px; }
-  .badge strong { font-size: 32px; }
-  .fieldhero__trust { justify-content: flex-start; width: fit-content; font-size: 15px; }
-  .fieldhero__stage { height: min(76svh, 720px); align-self: end; }
-  .fieldhero__bottle { height: min(66svh, 600px); translate: 0 0; margin-bottom: 40px; }
-  .fieldhero__stage::after { width: 320px; height: 38px; bottom: 24px; translate: -50% 0; }
-  .pricetag { top: 18%; right: 0; padding: 14px 20px 14px 38px; }
-  .pricetag strong { font-size: 52px; }
-  .pricetag small { font-size: 15px; }
-  .fieldhero__stage::before { right: 196px; top: calc(18% + 48px); width: 96px; }
-  .fieldhero__drag { display: flex; align-items: center; gap: 8px; position: absolute; z-index: 3; bottom: 0; left: 50%; translate: -50% 0; margin: 0 0 8px;
-    padding: 6px 14px; border-radius: 999px; background: var(--green-deep); color: var(--on-green); font-size: 14px; white-space: nowrap; }
-  .fieldhero__drag .ico { width: 18px; height: 18px; color: var(--sun); }
+/* ---------------------------------------------------------------- the hero: one picture, one promise, one button.
+   The bottle stands in sharp focus with a sunlit field soft behind it, as if photographed wide open; the words sit in
+   the clear sky above the horizon, so nothing needs a panel behind it */
+.hero { position: relative; isolation: isolate; overflow: hidden; min-height: calc(100svh - 69px); background: var(--sky); color: var(--green-deep); }
+.hero__bg { position: absolute; inset: 0; z-index: -1; }
+.hero__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.hero__grid { display: grid; grid-template-rows: auto 1fr; min-height: inherit; padding-top: 28px; }
+.hero__copy { display: grid; justify-items: start; align-content: start; }
+.hero h1 { font: 600 clamp(46px, 13vw, 60px)/1.02 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+.hero__lead { margin-top: 12px; max-width: 36ch; font: 400 18px/1.5 var(--text); color: var(--field-ink); text-wrap: pretty; }
+.hero__offer { margin-top: 8px; font: 400 18px/1.45 var(--text); color: var(--field-ink); }
+.hero__offer strong { font-weight: 700; color: var(--green-deep); font-variant-numeric: tabular-nums; }
+.hero__cta { margin-top: 20px; width: 100%; min-height: 56px; font-size: 24px; }
+.hero__cod { margin-top: 10px; display: flex; align-items: center; gap: 8px; font: 600 15px/1.35 var(--text); color: var(--field-ink); }
+.hero__cod .ico { width: 20px; height: 20px; color: var(--green); stroke-width: 2.4; }
+/* the bottle on the field, a soft contact shadow under it */
+.hero__stage { position: relative; display: grid; justify-items: center; align-items: end; min-height: 270px; padding-block: 28px 20px; container-type: size; touch-action: pan-y; }
+.hero__bottle { position: relative; z-index: 1; height: clamp(220px, 37svh, 360px); height: min(100cqh, 520px); width: auto; max-width: none; cursor: grab; user-select: none; -webkit-user-drag: none;
+  filter: drop-shadow(0 20px 16px rgb(8 30 12 / .3)); }
+.hero__stage::after { content: ""; position: absolute; bottom: 9px; left: 50%; width: 210px; height: 26px; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(8 28 10 / .7), rgb(8 28 10 / 0)); }
+@media (min-width: 700px) and (max-width: 899px) {
+  .hero__copy { justify-items: center; text-align: center; }
+  .hero__lead { margin-inline: auto; }
+  .hero__cta { width: auto; min-width: 320px; }
 }
-@media (prefers-reduced-motion: reduce) { .pricetag { animation: none; } }
+@media (min-width: 900px) {
+  .hero { min-height: calc(100svh - 83px); }
+  .hero__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); grid-template-rows: none; column-gap: 48px; padding-top: 0; }
+  .hero__copy { align-self: start; padding-block: clamp(40px, 10svh, 120px) 48px; }
+  .hero h1 { font-size: clamp(60px, min(6.6vw, 11svh), 96px); line-height: 1; }
+  .hero__lead { margin-top: 20px; font-size: 21px; }
+  .hero__offer { margin-top: 10px; font-size: 21px; }
+  .hero__cta { width: auto; min-width: 280px; margin-top: 32px; min-height: 60px; font-size: 26px; }
+  .hero__cod { margin-top: 14px; font-size: 16px; }
+  .hero__stage { padding-block: 9svh 6svh; }
+  .hero__bottle { height: min(100cqh, 620px); }
+  .hero__stage::after { width: 340px; height: 40px; bottom: calc(6svh - 15px); }
+}
+
+/* the makers' marks, just under the first screen: the field's dark foot runs on into this band */
+.trustbar { background: var(--green-deep); color: var(--on-green); }
+.trustbar ul { list-style: none; margin-block: 0; padding-block: 14px; padding-inline: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; font: 600 15px/1.3 var(--text); }
+.trustbar li { display: inline-flex; align-items: center; gap: 8px; }
+.trustbar .ico { width: 20px; height: 20px; color: var(--sun); stroke-width: 2.4; }
+@media (min-width: 900px) { .trustbar ul { padding-block: 18px; gap: 8px 40px; font-size: 16px; } }
 
 /* ---------------------------------------------------------------- the bill paper (the strip, the steps, the calculator, the order) */
 .slip, .pad, .steps { position: relative; background-color: var(--paper); color: var(--ink); border-radius: 6px;
@@ -232,7 +211,7 @@ section { scroll-margin-top: 8px; }
   .step h3 { font-size: 32px; }
   .step p { font-size: 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .flow::after, .flow *, .pricetag, .tag { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .flow::after, .flow *, .tag { animation: none !important; transition: none !important; } }
 
 /* ---------------------------------------------------------------- the shelf: four benefits as hanging shelf-talkers */
 .shelf { background: var(--green); padding-block: var(--pad); color: var(--on-green); }
@@ -348,7 +327,7 @@ section { scroll-margin-top: 8px; }
 @media (min-width: 900px) { .faq__grid { grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: start; } }
 
 /* ---------------------------------------------------------------- the order slip, with its carbon copy behind */
-.order { background: var(--green); padding-block: var(--pad); color: var(--on-green); }
+.order { background: var(--green); padding-block: var(--pad); color: var(--on-green); overflow-x: clip; }
 .order .head h2 { color: var(--sun); }
 .order .head p { color: var(--on-green-soft); }
 .order__grid { display: grid; }
