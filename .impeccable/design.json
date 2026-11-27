@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T16:00:00Z",
+  "generatedAt": "2026-11-27T17:30:00Z",
   "title": "Design System: KrishiJal",
   "extensions": {
     "colorMeta": {
@@ -49,19 +49,34 @@
           "#ddf0e3"
         ]
       },
-      "shop-wall": {
-        "role": "primary",
-        "displayName": "Shop Wall",
-        "canonical": "#11502f",
+      "sky": {
+        "role": "neutral",
+        "displayName": "Sky",
+        "canonical": "#a9c9e6",
         "tonalRamp": [
-          "#04190d",
-          "#0a2e19",
-          "#11502f",
-          "#1f6c42",
-          "#418d62",
-          "#74ae8c",
-          "#abd1b9",
-          "#ddf0e4"
+          "#1e2429",
+          "#404c57",
+          "#697d8f",
+          "#90abc4",
+          "#a9c9e6",
+          "#c3d9ee",
+          "#dde9f5",
+          "#f3f7fc"
+        ]
+      },
+      "field-ink": {
+        "role": "neutral",
+        "displayName": "Field Ink",
+        "canonical": "#1d3d29",
+        "tonalRamp": [
+          "#050b07",
+          "#0b1710",
+          "#122619",
+          "#193423",
+          "#1d3d29",
+          "#617769",
+          "#a5b1a9",
+          "#dfe4e1"
         ]
       },
       "sun-yellow": {
@@ -109,9 +124,9 @@
           "#fff4d6"
         ]
       },
-      "price-tag-red": {
+      "price-red": {
         "role": "tertiary",
-        "displayName": "Price-Tag Red",
+        "displayName": "Price Red",
         "canonical": "#d7261e",
         "tonalRamp": [
           "#2e0503",
@@ -289,9 +304,24 @@
           "#f5faf4"
         ]
       },
-      "counter-top": {
+      "white": {
         "role": "neutral",
-        "displayName": "Counter Top",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#2e2e2e",
+          "#595959",
+          "#8c8c8c",
+          "#b8b8b8",
+          "#d9d9d9",
+          "#ededed",
+          "#f7f7f7",
+          "#ffffff"
+        ]
+      },
+      "wood-top": {
+        "role": "neutral",
+        "displayName": "Wood Top",
         "canonical": "#b07a45",
         "tonalRamp": [
           "#24150a",
@@ -304,9 +334,9 @@
           "#f8ede1"
         ]
       },
-      "counter-edge": {
+      "wood-edge": {
         "role": "neutral",
-        "displayName": "Counter Edge",
+        "displayName": "Wood Edge",
         "canonical": "#c8925a",
         "tonalRamp": [
           "#27170a",
@@ -319,9 +349,9 @@
           "#f9eee2"
         ]
       },
-      "counter-wood": {
+      "wood": {
         "role": "neutral",
-        "displayName": "Counter Wood",
+        "displayName": "Wood",
         "canonical": "#7d4b25",
         "tonalRamp": [
           "#1f1108",
@@ -334,9 +364,9 @@
           "#f7ebdf"
         ]
       },
-      "counter-wood-deep": {
+      "wood-deep": {
         "role": "neutral",
-        "displayName": "Counter Wood Deep",
+        "displayName": "Wood Deep",
         "canonical": "#5b3418",
         "tonalRamp": [
           "#1c0f06",
@@ -368,7 +398,11 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The hero line at signboard scale and the promise band line; one per screen."
+        "purpose": "The hero's outcome headline in Khand 600, deep green on the sky; one per page."
+      },
+      "band": {
+        "displayName": "Band",
+        "purpose": "The promise band line at signboard scale, sun yellow over the harvest photograph."
       },
       "headline": {
         "displayName": "Headline",
@@ -382,13 +416,17 @@
         "displayName": "Body",
         "purpose": "Running Hindi and English text; section intros at 18–20px."
       },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The hero's lead and offer lines in field ink (offer figures bold, deep green, tabular); section intros at the same size."
+      },
       "label": {
         "displayName": "Label",
-        "purpose": "Field labels, sum labels, sublabels, legal lines."
+        "purpose": "Field labels, sum labels, sublabels, trust-bar marks, the hero COD line, legal lines."
       },
       "button": {
         "displayName": "Button",
-        "purpose": "Every call to action, at signboard weight."
+        "purpose": "Every call to action, at signboard weight; 24-26px on the hero's one button."
       },
       "hand": {
         "displayName": "Hand",
@@ -399,7 +437,7 @@
       {
         "name": "paper-lift",
         "value": "0 1px 0 rgb(0 0 0 / .05), 0 18px 34px -20px rgb(0 0 0 / .55)",
-        "purpose": "Bill strip, steps slip, calculator pad and order bill lifting off the ground at the bottom edge."
+        "purpose": "Steps slip, calculator pad and order bill lifting off the ground at the bottom edge."
       },
       {
         "name": "carbon-under",
@@ -412,14 +450,9 @@
         "purpose": "Shelf-talker tags hanging from the rail."
       },
       {
-        "name": "plank",
-        "value": "0 6px 0 -2px #5b3418, 0 16px 14px -10px rgb(0 0 0 / .5)",
-        "purpose": "The stock shelf's wood thickness and its soft shadow on the wall."
-      },
-      {
         "name": "rail",
         "value": "0 3px 0 #5b3418, 0 8px 10px -4px rgb(0 0 0 / .5)",
-        "purpose": "The shelf rail the tags hang from."
+        "purpose": "The shelf rail the tags hang from: a 0-blur band of deep wood as its thickness, then a soft shadow."
       },
       {
         "name": "button-green",
@@ -432,9 +465,19 @@
         "purpose": "Sun button at rest; collapses to 0 1px 3px rgb(0 0 0 / .4) when pressed."
       },
       {
-        "name": "bottle-drop",
-        "value": "drop-shadow(0 16px 12px rgb(0 0 0 / .45))",
-        "purpose": "Filter on the cut-out bottle on the counter; 0 22px 20px at .5 on the turntable."
+        "name": "bottle-on-field",
+        "value": "drop-shadow(0 20px 16px rgb(8 28 10 / .3))",
+        "purpose": "Filter on the hero's cut-out bottle standing on the field."
+      },
+      {
+        "name": "contact-shadow",
+        "value": "radial-gradient(closest-side, rgb(8 28 10 / .7), rgb(8 28 10 / 0))",
+        "purpose": "The elliptical contact shadow under the hero bottle, 210 x 26px on phone, 340 x 40px from 900px."
+      },
+      {
+        "name": "bottle-on-turntable",
+        "value": "drop-shadow(0 22px 20px rgb(0 0 0 / .5))",
+        "purpose": "Filter on the cut-out bottle on the turntable disc."
       },
       {
         "name": "disc-inset",
@@ -464,9 +507,9 @@
         "purpose": "A handwritten total re-written when it changes."
       },
       {
-        "name": "tag-swing",
-        "value": "1.8s, once, .3s delay",
-        "purpose": "The price tag swings on its string on load."
+        "name": "hero-turn",
+        "value": "2s one revolution, ease-out, once on load; 700ms settle to the front after a drag",
+        "purpose": "The hero bottle turns once to show it is a real bottle, then only by hand; still under reduced motion."
       },
       {
         "name": "dose-flow",
@@ -486,6 +529,10 @@
     ],
     "breakpoints": [
       {
+        "name": "hero-centre",
+        "value": "700px"
+      },
+      {
         "name": "desktop",
         "value": "900px"
       }
@@ -493,10 +540,26 @@
   },
   "components": [
     {
+      "name": "Clear Morning Hero",
+      "kind": "custom",
+      "refersTo": "button-hero",
+      "description": "The first screen: the out-of-focus field on a sky fallback, the words on the sky with no panel, one green order button, the COD line, the bottle sharp on the field with its contact shadow.",
+      "html": "<section class=\"ds-hero\"><div class=\"ds-hero-copy\"><h1>जड़ें मज़बूत,<br>फसल भरपूर</h1><p class=\"ds-hero-lead\">ह्यूमिक और फुल्विक एसिड के पाउडर कैप्सूल। एक कैप्सूल से 15 लीटर की पूरी टंकी।</p><p class=\"ds-hero-lead\"><strong>₹1,200</strong> में 30 कैप्सूल · हर टंकी सिर्फ़ <strong>₹40</strong></p><a class=\"ds-hero-cta\" href=\"#\">ऑर्डर करें</a><p class=\"ds-hero-cod\">डिलीवरी पर भुगतान: पैसे बोतल मिलने पर</p></div><div class=\"ds-hero-stage\"><span class=\"ds-hero-bottle\"></span></div></section>",
+      "css": ".ds-hero { position: relative; overflow: hidden; padding: 28px 20px 0; background: var(--sky, #a9c9e6); color: var(--green-deep, #0a3820); } .ds-hero h1 { margin: 0; font: 600 clamp(46px, 13vw, 60px)/1.02 Khand, Mukta, system-ui, sans-serif; letter-spacing: -0.01em; text-wrap: balance; } .ds-hero-lead { margin: 10px 0 0; max-width: 36ch; font: 400 18px/1.5 Mukta, system-ui, sans-serif; color: var(--field-ink, #1d3d29); } .ds-hero-lead strong { font-weight: 700; color: var(--green-deep, #0a3820); font-variant-numeric: tabular-nums; } .ds-hero-cta { margin-top: 20px; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 12px; background: var(--green, #0e4a2a); color: var(--sun, #ffd84c); font: 700 24px/1 Khand, Mukta, sans-serif; text-decoration: none; box-shadow: 0 3px 6px -1px rgb(0 0 0 / .35), 0 14px 22px -12px rgb(10 56 32 / .8); } .ds-hero-cta:focus-visible { outline: 3px solid var(--sun, #ffd84c); outline-offset: 3px; } .ds-hero-cod { margin: 10px 0 0; font: 600 15px/1.35 Mukta, sans-serif; color: var(--field-ink, #1d3d29); } .ds-hero-stage { position: relative; display: grid; justify-items: center; padding: 24px 0 20px; } .ds-hero-stage::after { content: \"\"; position: absolute; bottom: 9px; left: 50%; width: 140px; height: 20px; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgb(8 28 10 / .7), rgb(8 28 10 / 0)); } .ds-hero-bottle { position: relative; z-index: 1; width: 70px; height: 150px; border-radius: 14px 14px 10px 10px; background: var(--green, #0e4a2a); filter: drop-shadow(0 20px 16px rgb(8 28 10 / .3)); }"
+    },
+    {
+      "name": "Trust Bar",
+      "kind": "custom",
+      "refersTo": "trust-bar",
+      "description": "Deep green band under the hero with the three makers' marks and sun-yellow line icons.",
+      "html": "<div class=\"ds-trust\"><span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l7 3v5.2c0 4.5-3 8.3-7 9.8-4-1.5-7-5.3-7-9.8V6z\"/><path d=\"M8.7 12.2l2.3 2.3 4.4-4.6\"/></svg>WHO-GMP प्लांट में बना</span><span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>ISO 9001:2015</span><span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>मेक इन इंडिया</span></div>",
+      "css": ".ds-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; padding: 14px 20px; background: var(--green-deep, #0a3820); color: var(--on-green, #f3f7ef); font: 600 15px/1.3 Mukta, system-ui, sans-serif; } .ds-trust span { display: inline-flex; align-items: center; gap: 8px; } .ds-trust svg { width: 20px; height: 20px; fill: none; stroke: var(--sun, #ffd84c); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }"
+    },
+    {
       "name": "Green Button",
       "kind": "button",
       "refersTo": "button-green",
-      "description": "Primary call to action on paper and white grounds.",
+      "description": "Primary call to action on paper and on the hero's sky; the hero carries exactly one, 56px tall (60px from 900px).",
       "html": "<button class=\"ds-btn ds-btn-green\">ऑर्डर करें<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
       "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 12px; font: 700 22px/1 Khand, Mukta, system-ui, sans-serif; letter-spacing: .01em; cursor: pointer; white-space: nowrap; transition: transform 160ms cubic-bezier(.16,1,.3,1), box-shadow 160ms cubic-bezier(.16,1,.3,1), background-color 160ms; } .ds-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms cubic-bezier(.16,1,.3,1); } .ds-btn:hover svg { transform: translateX(3px); } .ds-btn:active { transform: translateY(2px); } .ds-btn:focus-visible { outline: 3px solid var(--blue, #1f3a93); outline-offset: 3px; } .ds-btn-green { background: var(--green, #0e4a2a); color: var(--sun, #ffd84c); box-shadow: 0 3px 6px -1px rgb(0 0 0 / .35), 0 14px 22px -12px rgb(10 56 32 / .8); } .ds-btn-green:hover { background: var(--green-lit, #1a6a3f); } .ds-btn-green:active { box-shadow: 0 1px 3px rgb(0 0 0 / .35); }"
     },
@@ -504,7 +567,7 @@
       "name": "Sun Button",
       "kind": "button",
       "refersTo": "button-sun",
-      "description": "Primary call to action on green grounds: header, hero, order bar.",
+      "description": "Primary call to action on green grounds: the phone order bar.",
       "html": "<div style=\"background:#0e4a2a;padding:20px\"><button class=\"ds-btn-sun\">ऑर्डर करें</button></div>",
       "css": ".ds-btn-sun { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 0; border-radius: 12px; font: 700 22px/1 Khand, Mukta, system-ui, sans-serif; letter-spacing: .01em; cursor: pointer; background: var(--sun, #ffd84c); color: var(--green-deep, #0a3820); box-shadow: 0 3px 6px -1px rgb(0 0 0 / .4), 0 14px 22px -12px rgb(0 0 0 / .7); transition: transform 160ms cubic-bezier(.16,1,.3,1), box-shadow 160ms cubic-bezier(.16,1,.3,1), background-color 160ms; } .ds-btn-sun:hover { background: var(--sun-hover, #ffe175); } .ds-btn-sun:active { transform: translateY(2px); box-shadow: 0 1px 3px rgb(0 0 0 / .4); } .ds-btn-sun:focus-visible { outline: 3px solid var(--sun, #ffd84c); outline-offset: 3px; }"
     },
@@ -559,10 +622,10 @@
     {
       "name": "Signboard Header",
       "kind": "nav",
-      "refersTo": "button-sun",
-      "description": "Deep green signboard with a 5px sun-yellow edge, language switch and order button.",
-      "html": "<header class=\"ds-sign\"><strong class=\"ds-sign-logo\">कृषिजल</strong><nav class=\"ds-sign-nav\"><a href=\"#\">तरीका</a><a href=\"#\">फायदे</a><a href=\"#\">हिसाब</a></nav><a class=\"ds-sign-lang\" href=\"#\">English</a><a class=\"ds-sign-order\" href=\"#\">ऑर्डर</a></header>",
-      "css": ".ds-sign { display: flex; align-items: center; gap: 24px; min-height: 64px; padding: 0 20px; background: var(--green-deep, #0a3820); border-bottom: 5px solid var(--sun, #ffd84c); } .ds-sign-logo { font: 700 28px/1 Khand, Mukta, sans-serif; color: var(--sun, #ffd84c); } .ds-sign-nav { display: flex; gap: 26px; } .ds-sign-nav a { color: var(--on-green, #f3f7ef); font: 600 17px/1 Mukta, sans-serif; text-decoration: none; padding: 10px 0; background: linear-gradient(#ffd84c, #ffd84c) 0 100% / 0 2px no-repeat; transition: background-size 220ms cubic-bezier(.16,1,.3,1), color 160ms; } .ds-sign-nav a:hover { color: var(--sun, #ffd84c); background-size: 100% 2px; } .ds-sign-lang { margin-left: auto; color: var(--on-green, #f3f7ef); font: 600 16px/1 Mukta, sans-serif; text-decoration: none; padding: 14px 6px; } .ds-sign-lang:hover { color: var(--sun, #ffd84c); } .ds-sign-order { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--sun, #ffd84c); color: var(--green-deep, #0a3820); font: 700 20px/1 Khand, Mukta, sans-serif; text-decoration: none; } .ds-sign a:focus-visible { outline: 3px solid var(--sun, #ffd84c); outline-offset: 3px; border-radius: 4px; }"
+      "refersTo": "button-green",
+      "description": "Plain deep green signboard with the logo, text nav and language switch; no order button and no bottom edge.",
+      "html": "<header class=\"ds-sign\"><strong class=\"ds-sign-logo\">कृषिजल</strong><nav class=\"ds-sign-nav\"><a href=\"#\">तरीका</a><a href=\"#\">फायदे</a><a href=\"#\">हिसाब</a></nav><a class=\"ds-sign-lang\" href=\"#\">English</a></header>",
+      "css": ".ds-sign { display: flex; align-items: center; gap: 24px; min-height: 64px; padding: 0 20px; background: var(--green-deep, #0a3820); } .ds-sign-logo { font: 700 28px/1 Khand, Mukta, sans-serif; color: var(--sun, #ffd84c); } .ds-sign-nav { display: flex; gap: 26px; } .ds-sign-nav a { color: var(--on-green, #f3f7ef); font: 600 17px/1 Mukta, sans-serif; text-decoration: none; padding: 10px 0; background: linear-gradient(#ffd84c, #ffd84c) 0 100% / 0 2px no-repeat; transition: background-size 220ms cubic-bezier(.16,1,.3,1), color 160ms; } .ds-sign-nav a:hover { color: var(--sun, #ffd84c); background-size: 100% 2px; } .ds-sign-lang { margin-left: auto; color: var(--on-green, #f3f7ef); font: 600 16px/1 Mukta, sans-serif; text-decoration: none; padding: 14px 6px; } .ds-sign-lang:hover { color: var(--sun, #ffd84c); } .ds-sign a:focus-visible { outline: 3px solid var(--sun, #ffd84c); outline-offset: 3px; border-radius: 4px; }"
     },
     {
       "name": "Question",
@@ -574,11 +637,12 @@
     }
   ],
   "narrative": {
-    "northStar": "The Krishi Kendra Counter",
-    "overview": "The site is the village agri-input shop seen from the customer's side of the counter. A painted signboard in deep green with a sun-yellow edge frames the top and bottom of every page; behind the counter is a flat green shop wall with a stock shelf of the same bottles; the bottle stands on a wooden counter top seen in perspective, with a red price tag tied on by a string; benefits hang from a shelf rail as yellow shelf-talker tags; and every number the farmer touches is written on yellow carbon-bill paper in blue ballpoint handwriting, with a red COD rubber stamp on the bill and a blue carbon copy under the order slip. The world is built from things a farmer has already handled at a real counter, so nothing needs explaining.\n\nDensity is low and loud: signboard-scale Devanagari headlines, one idea per screen, large tap targets, and the numbers (₹1,200, 30 capsules, 30 tanks, ₹40 a tank, 15 litres) set bigger than the words around them. Colour lives in the signboard, the tags and the stamps; the paper surfaces stay quiet so the handwritten totals read first. The page is premium by being confident and physical, not by being dark and glossy: it refuses the category default of a dark premium hero with a product standing in a field.",
+    "northStar": "A Clear Morning, Then the Krishi Kendra",
+    "overview": "The page opens on one calm, bright picture: a sunlit field re-lit as a clear morning and thrown out of focus, the cut-out bottle standing sharp on it with a soft contact shadow, and the words sitting in the open sky with no panel behind them. One outcome headline, one lead line, one offer line with the numbers, one green order button and a small cash-on-delivery line. The bottle turns once on load and can be dragged. Under the picture a deep-green band carries the makers' marks, and from there the page becomes the village agri-input shop's own world: a painted signboard in deep green at the top and bottom, benefits hanging from a wooden shelf rail as yellow shelf-talker tags, the bottle on a wooden turntable to turn and read, and every number the farmer touches written on yellow carbon-bill paper in blue ballpoint handwriting, with a red COD rubber stamp on the bill and a blue carbon copy under the order slip. The world is built from things a farmer has already handled at a real krishi kendra, so nothing needs explaining.\n\nDensity is low and loud: signboard-scale Devanagari headlines, one idea per screen, large tap targets, and the numbers (₹1,200, 30 capsules, 30 tanks, ₹40 a tank, 15 litres) set bigger than the words around them. Colour lives in the signboard, the tags and the stamps; the paper surfaces stay quiet so the handwritten totals read first. The page is premium by being bright, confident and physical, not by being dark and glossy: the opening picture is a clear morning, never a dark premium hero.",
     "keyCharacteristics": [
+      "The first screen is one bright photograph, one promise and one button; everything after it is the paper-and-signboard world.",
       "Signboard green and sun yellow carry the page; red is rare and means price, cash on delivery or an error.",
-      "Grounds are flat painted colour; depth comes from objects (shelf, counter, tags, paper), never from light pools or glows.",
+      "Below the opening picture, grounds are flat painted colour; depth comes from objects (rail, tags, disc, paper), never from light pools or glows.",
       "Bill paper holds the steps, the questions, the calculator and the order: ruled lines, a perforated torn top edge, soft long shadow.",
       "Quantities, totals and step numbers are handwriting (Kalam, carbon blue, tabular figures) and totals are re-\"written\" when they change.",
       "Every face covers Devanagari; Hindi is the primary page and English the second.",
@@ -597,39 +661,41 @@
       },
       {
         "name": "The Flat Wall Rule",
-        "body": "Grounds are flat painted colour. No radial light pools, spotlights or glows behind the product; the scene gets depth from the shelf, the counter and the shadows objects cast.",
+        "body": "Grounds are flat painted colour. No radial light pools, spotlights or glows behind the product; the world gets depth from the rail, the tags, the disc and the shadows objects cast. The exceptions are photographs used as a ground: the opening field picture (soft, bright, out of focus, the words in its sky with no panel) and the promise band's harvest photograph under its deep-green scrim. A soft elliptical contact shadow under a bottle is a shadow, not a light pool, and is allowed.",
         "section": "colors"
       },
       {
         "name": "The Numbers Are Bigger Rule",
-        "body": "A price, a count or a total is always set larger than the words describing it: the total in hand at 30–68px beside a 15–17px label, and the bottle's arithmetic (1 bottle = 30 capsules = 30 tanks = ₹1,200) at signboard scale beside the pad.",
+        "body": "A price, a count or a total is always set larger than the words describing it: the total in hand at 30–68px beside a 15–17px label, and the bottle's arithmetic (1 bottle = 30 capsules = 30 tanks = ₹1,200) at signboard scale beside the pad. On the first screen, where the headline carries the outcome, the offer's figures are bolded and darkened instead.",
         "section": "typography"
       },
       {
         "name": "The No Kicker Rule",
-        "body": "A section head is a headline and at most one plain sentence. No small labels or eyebrows above it.",
+        "body": "A section head is a headline and at most one plain sentence. No small labels or eyebrows above it, the hero's headline included.",
         "section": "typography"
       },
       {
-        "name": "The Lit Counter Rule",
-        "body": "Shadows fall straight down and are soft. A shadow that falls sideways breaks the room; a hard-edged band is allowed only as the visible thickness of wood (plank, rail), directly below it, never under a card, button or sheet.",
+        "name": "The Sun Overhead Rule",
+        "body": "Shadows fall straight down and are soft. A shadow that falls sideways breaks the world; a hard-edged band is allowed only as the visible thickness of wood (the shelf rail), directly below it, never under a card, button or sheet.",
         "section": "elevation"
       }
     ],
     "dos": [
+      "Do open on one bright, calm picture with one promise and one order button; keep the words on the clear sky with no panel behind them.",
       "Do keep red to prices, the COD stamp (#b01c14) and error states (#a0170f).",
       "Do write every quantity, total, step number and typed order value in Kalam 700, carbon blue, tabular figures, and re-write totals with the 420ms reveal when they change.",
       "Do put every form, calculation and list of steps on a bill sheet: bill paper, perforated top edge, paper-lift shadow, and set the perforation colour to the ground behind it.",
-      "Do frame the page with the signboard: deep green with a 5px sun-yellow edge at header and footer.",
+      "Do frame the page with the signboard: deep green at header and footer, the footer with its 5px sun-yellow top edge.",
       "Do keep tap targets at 44px or more and primary buttons at 52px, and keep price, COD and the order button within a thumb's reach on phone (the fixed order bar).",
-      "Do use the one easing, cubic-bezier(.16, 1, .3, 1), with 140–280ms for state changes; let demonstrative motion (tag swing, dose flow, tank fill) play once and stop, and switch it all off under reduced motion.",
-      "Do draw icons as 24px line SVGs (1.9 stroke, round caps and joins; 2.4–2.6 inside buttons)."
+      "Do use the one easing, cubic-bezier(.16, 1, .3, 1), with 140–280ms for state changes; let demonstrative motion (the hero bottle's turn, dose flow, tank fill) play once and stop, and switch it all off under reduced motion.",
+      "Do draw icons as 24px line SVGs (1.9 stroke, round caps and joins; 2.4–2.7 inside buttons and small marks)."
     ],
     "donts": [
-      "Don't build a dark premium hero with the product standing in a field.",
-      "Don't light the scene with radial spotlights, tube-light glows or gradient pools; the wall stays flat.",
+      "Don't darken the opening picture into a dark premium hero, or put a panel, card or scrim behind the hero's words.",
+      "Don't add a second order button to the first screen.",
+      "Don't light flat grounds with radial spotlights, tube-light glows or gradient pools.",
       "Don't use hard offset shadows under cards, buttons or sheets, or sideways light; the only hard-edged band is the thickness of wood.",
-      "Don't put small labels or eyebrows above section headlines.",
+      "Don't put small labels or eyebrows above section headlines or the hero headline.",
       "Don't use a face without Devanagari coverage, or set Hindi in a Latin fallback.",
       "Don't loop ambient animation; after the first play, motion answers only to touch and drag.",
       "Don't use carbon blue for decoration, links or buttons."
