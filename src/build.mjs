@@ -63,9 +63,12 @@ const T = {
     hero: {
       h1: '1 कैप्सूल = <span>1 टंकी</span>',
       sub: 'कृषिजल ह्यूमिक और फुल्विक एसिड का पाउडर कैप्सूल है। एक कैप्सूल घोलकर 15 लीटर की पूरी टंकी छिड़कें।',
-      item: 'कृषिजल बोतल', itemNote: '30 कैप्सूल', total: 'कुल', less: 'एक बोतल कम', more: 'एक बोतल ज़्यादा', qtyLabel: 'बोतलें',
+      item: '<span translate="no">कृषिजल</span> बोतल', itemNote: '30 कैप्सूल', total: 'कुल', less: 'एक बोतल कम', more: 'एक बोतल ज़्यादा', qtyLabel: 'बोतलें',
       stamp: ['डिलीवरी', 'पर', 'भुगतान'],
-      tagTop: 'MRP', tagNote: 'सभी टैक्स सहित',
+      tagTop: 'MRP', tagNote: 'सभी टैक्स सहित', tagPer: '₹40 प्रति टंकी',
+      line: ['जड़ें मज़बूत', 'उपज ज़्यादा', 'मिट्टी की सेहत'],
+      cod: 'पैसे बोतल मिलने पर · ऑर्डर फ़ोन पर पक्का',
+      trust: ['WHO-GMP प्लांट में बना', 'ISO 9001:2015', 'मेक इन इंडिया'],
       alt: 'कृषिजल की बोतल दुकान के काउंटर पर, हरा-सुनहरा लेबल', drag: 'बोतल को उंगली से घुमाएं',
     },
     dose: {
@@ -162,9 +165,12 @@ const T = {
     hero: {
       h1: '1 capsule = <span>1 tank</span>',
       sub: 'KrishiJal is humic and fulvic acid in powder capsules. Dissolve one capsule and spray a full 15-litre tank.',
-      item: 'KrishiJal bottle', itemNote: '30 capsules', total: 'Total', less: 'One bottle fewer', more: 'One bottle more', qtyLabel: 'Bottles',
+      item: '<span translate="no">KrishiJal</span> bottle', itemNote: '30 capsules', total: 'Total', less: 'One bottle fewer', more: 'One bottle more', qtyLabel: 'Bottles',
       stamp: ['Cash', 'on', 'delivery'],
-      tagTop: 'MRP', tagNote: 'all taxes included',
+      tagTop: 'MRP', tagNote: 'all taxes included', tagPer: '₹40 per tank',
+      line: ['Stronger roots', 'More yield', 'Healthier soil'],
+      cod: 'Pay when the bottle arrives · confirmed on the phone',
+      trust: ['Made in a WHO-GMP plant', 'ISO 9001:2015', 'Make in India'],
       alt: 'The KrishiJal bottle on a shop counter, green and gold label', drag: 'Turn the bottle with a finger',
     },
     dose: {
@@ -309,34 +315,49 @@ ${t.nav.map(([href, label]) => `      <a href="${href}">${label}</a>`).join('\n'
 </header>
 
 <main id="main">
-  <!-- the counter: the bottle (cut out of the client's 360° film, assets/client/cut/c00-c79.webp) on the shop counter -->
-  <section class="counter" aria-labelledby="hero-h">
-    <div class="wrap counter__grid">
-      <div class="counter__stage" data-hero-bottle>
-        <div class="counter__shelf" aria-hidden="true">${'<img src="assets/client/bottle-front.webp" alt="" width="560" height="1030">'.repeat(6)}</div>
-        <img class="counter__bottle" src="assets/client/bottle-front.webp" width="560" height="1030" alt="${t.hero.alt}" draggable="false" fetchpriority="high">
-        <div class="pricetag" aria-hidden="true"><span class="pricetag__hole"></span><small>${t.hero.tagTop}</small><strong>₹1,200</strong><small>${t.hero.itemNote} · ${t.hero.tagNote}</small></div>
-        <p class="counter__drag" aria-hidden="true">${ico('rotate')}${t.hero.drag}</p>
-      </div>
-      <div class="counter__copy">
+  <!-- the hero is the krishi kendra's shop front: the painted fascia board, the rolled-up shutter, the stocked
+       shelves and the counter with the bottle (cut out of the client's 360° film, assets/client/cut/c00-c79.webp) -->
+  <section class="shopfront" aria-labelledby="hero-h">
+    <div class="fascia">
+      <div class="wrap fascia__board">
+        <span class="fascia__bolt" aria-hidden="true"></span><span class="fascia__bolt" aria-hidden="true"></span>
         <h1 id="hero-h">${t.hero.h1}</h1>
-        <p class="counter__sub">${t.hero.sub}</p>
-        <form class="slip slip--strip" action="#order" data-quick-order>
-          <div class="slip__row">
-            <span class="slip__item">${t.hero.item}<small>${t.hero.itemNote}</small></span>
-            <div class="qty" role="group" aria-label="${t.hero.qtyLabel}">
-              <button type="button" class="qty__btn" data-qty-step="-1" aria-label="${t.hero.less}">${ico('minus')}</button>
-              <output class="qty__n hand" data-qty-out aria-live="polite">1</output>
-              <button type="button" class="qty__btn" data-qty-step="1" aria-label="${t.hero.more}">${ico('plus')}</button>
-            </div>
-          </div>
-          <div class="slip__row slip__row--total"><span>${t.hero.total}</span><strong class="hand" data-total>₹1,200</strong></div>
-          <span class="stamp" aria-label="${t.hero.stamp.join(' ')}"><span>${t.hero.stamp.join('</span><span>')}</span></span>
-          <button class="btn btn--green btn--wide" type="submit">${t.order}${ico('arrow')}</button>
-        </form>
+        <p class="fascia__line">${t.hero.line.map((x) => `<span>${ico('check')}${x}</span>`).join('')}</p>
+        <p class="fascia__sub">${t.hero.sub}</p>
       </div>
     </div>
-    <div class="counter__wood" aria-hidden="true"><span class="counter__top"></span></div>
+    <div class="shutter" aria-hidden="true"></div>
+    <div class="shop">
+      <div class="shop__stock" aria-hidden="true">
+        <div class="shop__shelf">${[0, 76, 4, 0, 78, 2, 0, 74, 6, 0, 4, 78, 0, 2, 76, 0].map((f) => `<img src="assets/client/cut/c${String(f).padStart(2, '0')}.webp" alt="" width="480" height="883" loading="lazy">`).join('')}</div>
+        <div class="shop__shelf shop__shelf--low">${[2, 0, 78, 4, 0, 76, 0, 6, 0, 78, 0, 4, 2, 0, 74, 0].map((f) => `<img src="assets/client/cut/c${String(f).padStart(2, '0')}.webp" alt="" width="480" height="883" loading="lazy">`).join('')}</div>
+      </div>
+      <div class="wrap shop__grid">
+        <div class="shop__stage" data-hero-bottle>
+          <img class="shop__bottle" src="assets/client/bottle-front.webp" width="560" height="1030" alt="${t.hero.alt}" draggable="false" fetchpriority="high">
+          <div class="pricetag" aria-hidden="true"><span class="pricetag__hole"></span><small>${t.hero.tagTop}</small><strong>₹1,200</strong><small>${t.hero.tagPer}</small></div>
+          <p class="shop__drag" aria-hidden="true">${ico('rotate')}${t.hero.drag}</p>
+        </div>
+        <div class="shop__counter" aria-hidden="true"><span class="shop__counter-top"></span></div>
+        <div class="shop__copy">
+          <form class="slip slip--strip" action="#order" data-quick-order>
+            <div class="slip__row">
+              <span class="slip__item"><span>${t.hero.item}</span><small>${t.hero.itemNote} · ${t.hero.tagNote}</small></span>
+              <div class="qty" role="group" aria-label="${t.hero.qtyLabel}">
+                <button type="button" class="qty__btn" data-qty-step="-1" aria-label="${t.hero.less}">${ico('minus')}</button>
+                <output class="qty__n hand" data-qty-out aria-live="polite">1</output>
+                <button type="button" class="qty__btn" data-qty-step="1" aria-label="${t.hero.more}">${ico('plus')}</button>
+              </div>
+            </div>
+            <div class="slip__row slip__row--total"><span>${t.hero.total}</span><strong class="hand" data-total>₹1,200</strong></div>
+            <span class="stamp" aria-label="${t.hero.stamp.join(' ')}"><span>${t.hero.stamp.join('</span><span>')}</span></span>
+            <button class="btn btn--green btn--wide" type="submit">${t.order}${ico('arrow')}</button>
+            <p class="slip__cod">${t.hero.cod}</p>
+          </form>
+          <ul class="shop__trust">${t.hero.trust.map((x, i) => `<li>${ico(['shield', 'check', 'check'][i])}${x}</li>`).join('')}</ul>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="dose" id="tarika" aria-labelledby="dose-h">

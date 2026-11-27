@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Khand:wght@600;700&family=Kalam:wght@700&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/client/bottle-front.webp">
-<link rel="stylesheet" href="assets/client/site.css?v=mwyu39it">
+<link rel="stylesheet" href="assets/client/site.css?v=mwyvodi5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,34 +40,49 @@
 </header>
 
 <main id="main">
-  <!-- the counter: the bottle (cut out of the client's 360° film, assets/client/cut/c00-c79.webp) on the shop counter -->
-  <section class="counter" aria-labelledby="hero-h">
-    <div class="wrap counter__grid">
-      <div class="counter__stage" data-hero-bottle>
-        <div class="counter__shelf" aria-hidden="true"><img src="assets/client/bottle-front.webp" alt="" width="560" height="1030"><img src="assets/client/bottle-front.webp" alt="" width="560" height="1030"><img src="assets/client/bottle-front.webp" alt="" width="560" height="1030"><img src="assets/client/bottle-front.webp" alt="" width="560" height="1030"><img src="assets/client/bottle-front.webp" alt="" width="560" height="1030"><img src="assets/client/bottle-front.webp" alt="" width="560" height="1030"></div>
-        <img class="counter__bottle" src="assets/client/bottle-front.webp" width="560" height="1030" alt="The KrishiJal bottle on a shop counter, green and gold label" draggable="false" fetchpriority="high">
-        <div class="pricetag" aria-hidden="true"><span class="pricetag__hole"></span><small>MRP</small><strong>₹1,200</strong><small>30 capsules · all taxes included</small></div>
-        <p class="counter__drag" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.8 3.4v3.9h-3.9"/><path d="M20 12a8 8 0 0 1-14.3 4.9"/><path d="M5.2 20.6v-3.9h3.9"/></svg>Turn the bottle with a finger</p>
-      </div>
-      <div class="counter__copy">
+  <!-- the hero is the krishi kendra's shop front: the painted fascia board, the rolled-up shutter, the stocked
+       shelves and the counter with the bottle (cut out of the client's 360° film, assets/client/cut/c00-c79.webp) -->
+  <section class="shopfront" aria-labelledby="hero-h">
+    <div class="fascia">
+      <div class="wrap fascia__board">
+        <span class="fascia__bolt" aria-hidden="true"></span><span class="fascia__bolt" aria-hidden="true"></span>
         <h1 id="hero-h">1 capsule = <span>1 tank</span></h1>
-        <p class="counter__sub">KrishiJal is humic and fulvic acid in powder capsules. Dissolve one capsule and spray a full 15-litre tank.</p>
-        <form class="slip slip--strip" action="#order" data-quick-order>
-          <div class="slip__row">
-            <span class="slip__item">KrishiJal bottle<small>30 capsules</small></span>
-            <div class="qty" role="group" aria-label="Bottles">
-              <button type="button" class="qty__btn" data-qty-step="-1" aria-label="One bottle fewer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
-              <output class="qty__n hand" data-qty-out aria-live="polite">1</output>
-              <button type="button" class="qty__btn" data-qty-step="1" aria-label="One bottle more"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
-            </div>
-          </div>
-          <div class="slip__row slip__row--total"><span>Total</span><strong class="hand" data-total>₹1,200</strong></div>
-          <span class="stamp" aria-label="Cash on delivery"><span>Cash</span><span>on</span><span>delivery</span></span>
-          <button class="btn btn--green btn--wide" type="submit">Order now<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
-        </form>
+        <p class="fascia__line"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Stronger roots</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>More yield</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Healthier soil</span></p>
+        <p class="fascia__sub">KrishiJal is humic and fulvic acid in powder capsules. Dissolve one capsule and spray a full 15-litre tank.</p>
       </div>
     </div>
-    <div class="counter__wood" aria-hidden="true"><span class="counter__top"></span></div>
+    <div class="shutter" aria-hidden="true"></div>
+    <div class="shop">
+      <div class="shop__stock" aria-hidden="true">
+        <div class="shop__shelf"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c76.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c04.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c78.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c02.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c74.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c06.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c04.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c78.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c02.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c76.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"></div>
+        <div class="shop__shelf shop__shelf--low"><img src="assets/client/cut/c02.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c78.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c04.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c76.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c06.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c78.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c04.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c02.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c74.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"></div>
+      </div>
+      <div class="wrap shop__grid">
+        <div class="shop__stage" data-hero-bottle>
+          <img class="shop__bottle" src="assets/client/bottle-front.webp" width="560" height="1030" alt="The KrishiJal bottle on a shop counter, green and gold label" draggable="false" fetchpriority="high">
+          <div class="pricetag" aria-hidden="true"><span class="pricetag__hole"></span><small>MRP</small><strong>₹1,200</strong><small>₹40 per tank</small></div>
+          <p class="shop__drag" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.8 3.4v3.9h-3.9"/><path d="M20 12a8 8 0 0 1-14.3 4.9"/><path d="M5.2 20.6v-3.9h3.9"/></svg>Turn the bottle with a finger</p>
+        </div>
+        <div class="shop__counter" aria-hidden="true"><span class="shop__counter-top"></span></div>
+        <div class="shop__copy">
+          <form class="slip slip--strip" action="#order" data-quick-order>
+            <div class="slip__row">
+              <span class="slip__item"><span><span translate="no">KrishiJal</span> bottle</span><small>30 capsules · all taxes included</small></span>
+              <div class="qty" role="group" aria-label="Bottles">
+                <button type="button" class="qty__btn" data-qty-step="-1" aria-label="One bottle fewer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+                <output class="qty__n hand" data-qty-out aria-live="polite">1</output>
+                <button type="button" class="qty__btn" data-qty-step="1" aria-label="One bottle more"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+              </div>
+            </div>
+            <div class="slip__row slip__row--total"><span>Total</span><strong class="hand" data-total>₹1,200</strong></div>
+            <span class="stamp" aria-label="Cash on delivery"><span>Cash</span><span>on</span><span>delivery</span></span>
+            <button class="btn btn--green btn--wide" type="submit">Order now<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+            <p class="slip__cod">Pay when the bottle arrives · confirmed on the phone</p>
+          </form>
+          <ul class="shop__trust"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.2c0 4.5-3 8.3-7 9.8-4-1.5-7-5.3-7-9.8V6z"/><path d="M8.7 12.2l2.3 2.3 4.4-4.6"/></svg>Made in a WHO-GMP plant</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>ISO 9001:2015</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Make in India</li></ul>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="dose" id="tarika" aria-labelledby="dose-h">
@@ -339,6 +354,6 @@
 </div>
 
 <script id="words" type="application/json">{"spare":["No capsules left over","{n} capsules left over"],"buy":["Order {n} bottle","Order {n} bottles"],"more":"+{n} more bottles"}</script>
-<script type="module" src="assets/client/site.js?v=mwyu39it"></script>
+<script type="module" src="assets/client/site.js?v=mwyvodi5"></script>
 </body>
 </html>

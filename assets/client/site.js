@@ -59,7 +59,7 @@ function dragTurn(img, onFrame, getFrame) {
 /* ------------------------------------------------------------ the bottle on the counter: one turn on load, then by hand */
 const stage = document.querySelector('[data-hero-bottle]');
 if (stage) {
-  const img = stage.querySelector('.counter__bottle');
+  const img = stage.querySelector('.shop__bottle');
   const sharp = img.getAttribute('src');
   let cur = 0;
   const draw = (f) => {
@@ -247,7 +247,7 @@ if (form) {
 
 /* ------------------------------------------------------------ the phone's order bar: after the counter, never over the slip */
 const bar = document.querySelector('[data-bar]');
-const counter = document.querySelector('.counter');
+const counter = document.querySelector('.shopfront');
 const slip = document.getElementById('order');
 if (bar && counter && slip) {
   let pastCounter = false, atSlip = false;

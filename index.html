@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Khand:wght@600;700&family=Kalam:wght@700&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/client/bottle-front.webp">
-<link rel="stylesheet" href="assets/client/site.css?v=mwyu39it">
+<link rel="stylesheet" href="assets/client/site.css?v=mwyvodi5">
 </head>
 <body>
 <a class="skip" href="#main">सीधे जानकारी पर जाएं</a>
@@ -40,34 +40,49 @@
 </header>
 
 <main id="main">
-  <!-- the counter: the bottle (cut out of the client's 360° film, assets/client/cut/c00-c79.webp) on the shop counter -->
-  <section class="counter" aria-labelledby="hero-h">
-    <div class="wrap counter__grid">
-      <div class="counter__stage" data-hero-bottle>
-        <div class="counter__shelf" aria-hidden="true"><img src="assets/client/bottle-front.webp" alt="" width="560" height="1030"><img src="assets/client/bottle-front.webp" alt="" width="560" height="1030"><img src="assets/client/bottle-front.webp" alt="" width="560" height="1030"><img src="assets/client/bottle-front.webp" alt="" width="560" height="1030"><img src="assets/client/bottle-front.webp" alt="" width="560" height="1030"><img src="assets/client/bottle-front.webp" alt="" width="560" height="1030"></div>
-        <img class="counter__bottle" src="assets/client/bottle-front.webp" width="560" height="1030" alt="कृषिजल की बोतल दुकान के काउंटर पर, हरा-सुनहरा लेबल" draggable="false" fetchpriority="high">
-        <div class="pricetag" aria-hidden="true"><span class="pricetag__hole"></span><small>MRP</small><strong>₹1,200</strong><small>30 कैप्सूल · सभी टैक्स सहित</small></div>
-        <p class="counter__drag" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.8 3.4v3.9h-3.9"/><path d="M20 12a8 8 0 0 1-14.3 4.9"/><path d="M5.2 20.6v-3.9h3.9"/></svg>बोतल को उंगली से घुमाएं</p>
-      </div>
-      <div class="counter__copy">
+  <!-- the hero is the krishi kendra's shop front: the painted fascia board, the rolled-up shutter, the stocked
+       shelves and the counter with the bottle (cut out of the client's 360° film, assets/client/cut/c00-c79.webp) -->
+  <section class="shopfront" aria-labelledby="hero-h">
+    <div class="fascia">
+      <div class="wrap fascia__board">
+        <span class="fascia__bolt" aria-hidden="true"></span><span class="fascia__bolt" aria-hidden="true"></span>
         <h1 id="hero-h">1 कैप्सूल = <span>1 टंकी</span></h1>
-        <p class="counter__sub">कृषिजल ह्यूमिक और फुल्विक एसिड का पाउडर कैप्सूल है। एक कैप्सूल घोलकर 15 लीटर की पूरी टंकी छिड़कें।</p>
-        <form class="slip slip--strip" action="#order" data-quick-order>
-          <div class="slip__row">
-            <span class="slip__item">कृषिजल बोतल<small>30 कैप्सूल</small></span>
-            <div class="qty" role="group" aria-label="बोतलें">
-              <button type="button" class="qty__btn" data-qty-step="-1" aria-label="एक बोतल कम"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
-              <output class="qty__n hand" data-qty-out aria-live="polite">1</output>
-              <button type="button" class="qty__btn" data-qty-step="1" aria-label="एक बोतल ज़्यादा"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
-            </div>
-          </div>
-          <div class="slip__row slip__row--total"><span>कुल</span><strong class="hand" data-total>₹1,200</strong></div>
-          <span class="stamp" aria-label="डिलीवरी पर भुगतान"><span>डिलीवरी</span><span>पर</span><span>भुगतान</span></span>
-          <button class="btn btn--green btn--wide" type="submit">ऑर्डर करें<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
-        </form>
+        <p class="fascia__line"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>जड़ें मज़बूत</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>उपज ज़्यादा</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>मिट्टी की सेहत</span></p>
+        <p class="fascia__sub">कृषिजल ह्यूमिक और फुल्विक एसिड का पाउडर कैप्सूल है। एक कैप्सूल घोलकर 15 लीटर की पूरी टंकी छिड़कें।</p>
       </div>
     </div>
-    <div class="counter__wood" aria-hidden="true"><span class="counter__top"></span></div>
+    <div class="shutter" aria-hidden="true"></div>
+    <div class="shop">
+      <div class="shop__stock" aria-hidden="true">
+        <div class="shop__shelf"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c76.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c04.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c78.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c02.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c74.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c06.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c04.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c78.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c02.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c76.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"></div>
+        <div class="shop__shelf shop__shelf--low"><img src="assets/client/cut/c02.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c78.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c04.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c76.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c06.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c78.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c04.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c02.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c74.webp" alt="" width="480" height="883" loading="lazy"><img src="assets/client/cut/c00.webp" alt="" width="480" height="883" loading="lazy"></div>
+      </div>
+      <div class="wrap shop__grid">
+        <div class="shop__stage" data-hero-bottle>
+          <img class="shop__bottle" src="assets/client/bottle-front.webp" width="560" height="1030" alt="कृषिजल की बोतल दुकान के काउंटर पर, हरा-सुनहरा लेबल" draggable="false" fetchpriority="high">
+          <div class="pricetag" aria-hidden="true"><span class="pricetag__hole"></span><small>MRP</small><strong>₹1,200</strong><small>₹40 प्रति टंकी</small></div>
+          <p class="shop__drag" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.8 3.4v3.9h-3.9"/><path d="M20 12a8 8 0 0 1-14.3 4.9"/><path d="M5.2 20.6v-3.9h3.9"/></svg>बोतल को उंगली से घुमाएं</p>
+        </div>
+        <div class="shop__counter" aria-hidden="true"><span class="shop__counter-top"></span></div>
+        <div class="shop__copy">
+          <form class="slip slip--strip" action="#order" data-quick-order>
+            <div class="slip__row">
+              <span class="slip__item"><span><span translate="no">कृषिजल</span> बोतल</span><small>30 कैप्सूल · सभी टैक्स सहित</small></span>
+              <div class="qty" role="group" aria-label="बोतलें">
+                <button type="button" class="qty__btn" data-qty-step="-1" aria-label="एक बोतल कम"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+                <output class="qty__n hand" data-qty-out aria-live="polite">1</output>
+                <button type="button" class="qty__btn" data-qty-step="1" aria-label="एक बोतल ज़्यादा"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+              </div>
+            </div>
+            <div class="slip__row slip__row--total"><span>कुल</span><strong class="hand" data-total>₹1,200</strong></div>
+            <span class="stamp" aria-label="डिलीवरी पर भुगतान"><span>डिलीवरी</span><span>पर</span><span>भुगतान</span></span>
+            <button class="btn btn--green btn--wide" type="submit">ऑर्डर करें<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+            <p class="slip__cod">पैसे बोतल मिलने पर · ऑर्डर फ़ोन पर पक्का</p>
+          </form>
+          <ul class="shop__trust"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.2c0 4.5-3 8.3-7 9.8-4-1.5-7-5.3-7-9.8V6z"/><path d="M8.7 12.2l2.3 2.3 4.4-4.6"/></svg>WHO-GMP प्लांट में बना</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>ISO 9001:2015</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>मेक इन इंडिया</li></ul>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="dose" id="tarika" aria-labelledby="dose-h">
@@ -339,6 +354,6 @@
 </div>
 
 <script id="words" type="application/json">{"spare":["एक भी कैप्सूल नहीं बचेगा","{n} कैप्सूल बचेंगे"],"buy":["{n} बोतल ऑर्डर करें","{n} बोतल ऑर्डर करें"],"more":"+{n} बोतल और"}</script>
-<script type="module" src="assets/client/site.js?v=mwyu39it"></script>
+<script type="module" src="assets/client/site.js?v=mwyvodi5"></script>
 </body>
 </html>
